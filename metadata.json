@@ -1,0 +1,6 @@
+{
+  "name": "Al-Manara Media Activity Management System",
+  "description": "Centralized newsroom and media activity management system for Al-Manara Agency with role-based permissions, Excel-style interactive grid, real-time multi-user sync, audit logging, and automated backups.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

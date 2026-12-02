@@ -1,0 +1,41 @@
+appId: com.almanara.media.activity
+productName: Al-Manara Media Activity System
+copyright: Copyright © 2026 Al-Manara Media Agency
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+
+extraResources:
+  - from: server.ts
+    to: server.ts
+  - from: src/server
+    to: src/server
+  - from: src/shared
+    to: src/shared
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: Al-Manara-Setup-${version}-${arch}.${ext}
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Al-Manara Media System
+  uninstallDisplayName: Al-Manara Media Activity System
+  deleteAppDataOnUninstall: false
+  installerLanguages:
+    - ar_SA
+    - en_US
+  unicode: true
