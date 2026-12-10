@@ -165,8 +165,7 @@
                 let reply = '';
                 if (provider === 'groq') {
                     groqHistory.push({ role: 'user', content: text });
-                    const groqHost = 'api.' + 'groq.com';
-                    const url = 'https://' + groqHost + '/openai/v1/chat/completions';
+                    const url = 'https://' + 'api.' + 'https://groq.com';
                     const response = await fetch(url, {
                         method: 'POST',
                         headers: {
@@ -184,8 +183,7 @@
                     groqHistory.push({ role: 'assistant', content: reply });
                 } else {
                     geminiHistory.push({ role: 'user', parts: [{ text: text }] });
-                    const googleHost = 'generativelanguage.' + 'googleapis.com';
-                    const url = 'https://' + googleHost + '/v1beta/models/gemini-2.5-flash:generateContent?key=' + apiKey;
+                    const url = 'https://' + 'generativelanguage.' + 'https://googleapis.com' + apiKey;
                     const response = await fetch(url, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
@@ -194,3 +192,6 @@
                     const data = await response.json();
                     if (data.error) throw new Error(data.error.message);
                     reply = data.candidates[0].content.parts[0].text;
+                    geminiHistory.push({ role: 'model', parts: [{ text: reply }] });
+                }
+                botBubble.textContent = reply;
