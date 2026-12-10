@@ -45,8 +45,8 @@ textarea{flex:1;background:transparent;border:none;color:#fff;font-size:1rem;res
 <h2>إعدادات الربط المجاني</h2>
 <label>اختر المزود:</label>
 <select id="providerSelect">
-<option value="groq">Groq - Llama 3.3 70B (سريع ومجاني)</option>
-<option value="gemini">Google Gemini 2.5 Flash (مجاني)</option>
+<option value="groq">Groq (اختيار تلقائي لأفضل نموذج)</option>
+<option value="gemini">Google Gemini (اختيار تلقائي لأفضل نموذج)</option>
 </select>
 <label>مفتاح الربط (API Key):</label>
 <input type="password" id="apiKeyInput" placeholder="gsk_... أو AIzaSy..." dir="ltr">
@@ -69,7 +69,7 @@ textarea{flex:1;background:transparent;border:none;color:#fff;font-size:1rem;res
 </div>
 </footer>
 <script>
-let gHist=[],mHist=[];
+let gHist=[],mHist=[],cachedGroqModel='',cachedGeminiModel='';
 const chatBox=document.getElementById('chatContainer'),inp=document.getElementById('userInput');
 window.onload=()=>{
 document.getElementById('apiKeyInput').value=localStorage.getItem('ai_api_key')||'';
@@ -82,6 +82,7 @@ let p=document.getElementById('providerSelect').value;
 if(k.startsWith('gsk_'))p='groq';else if(k.startsWith('AIza'))p='gemini';
 document.getElementById('providerSelect').value=p;
 localStorage.setItem('ai_api_key',k);localStorage.setItem('ai_provider',p);
+cachedGroqModel='';cachedGeminiModel='';
 toggleSettings();alert('تم الحفظ بنجاح!');
 }
 function clearChat(){
@@ -94,6 +95,22 @@ const row=document.createElement('div');row.className='msg-row '+(r==='u'?'msg-u
 const b=document.createElement('div');b.className='bubble';b.textContent=t;
 row.appendChild(b);chatBox.appendChild(row);chatBox.scrollTop=chatBox.scrollHeight;return b;
 }
+async function getBestGroqModel(k,proto){
+if(cachedGroqModel)return cachedGroqModel;
+const res=await fetch(proto+'api.groq'+'.com/openai/v1/models',{headers:{'Authorization':'Bearer '+k}});
+const d=await res.json();if(d.error)throw new Error(d.error.message);
+const chatModels=d.data.map(m=>m.id).filter(id=>!id.includes('whisper')&&!id.includes('guard')&&!id.includes('tts')&&!id.includes('vision'));
+cachedGroqModel=chatModels.find(id=>id.includes('70b')||id.includes('120b'))||chatModels.find(id=>id.includes('llama')||id.includes('qwen')||id.includes('gpt'))||chatModels[0];
+return cachedGroqModel;
+}
+async function getBestGeminiModel(k,proto){
+if(cachedGeminiModel)return cachedGeminiModel;
+const res=await fetch(proto+'generativelanguage.googleapis'+'.com/v1beta/models?key='+k);
+const d=await res.json();if(d.error)throw new Error(d.error.message);
+const valid=d.models.filter(m=>m.supportedGenerationMethods&&m.supportedGenerationMethods.includes('generateContent')).map(m=>m.name);
+cachedGeminiModel=valid.find(n=>n.includes('flash')&&!n.includes('lite'))||valid[0];
+return cachedGeminiModel;
+}
 async function sendMessage(){
 const t=inp.value.trim(),k=localStorage.getItem('ai_api_key');
 let p=localStorage.getItem('ai_provider')||'groq';
@@ -105,14 +122,16 @@ try{
 let reply='';
 const proto='https:'+'//';
 if(p==='groq'){
+const modelId=await getBestGroqModel(k,proto);
 gHist.push({role:'user',content:t});
 const u=proto+'api.groq'+'.com/openai/v1/chat/completions';
-const res=await fetch(u,{method:'POST',headers:{'Authorization':'Bearer '+k,'Content-Type':'application/json'},body:JSON.stringify({model:'llama-3.3-70b-versatile',messages:gHist})});
+const res=await fetch(u,{method:'POST',headers:{'Authorization':'Bearer '+k,'Content-Type':'application/json'},body:JSON.stringify({model:modelId,messages:gHist})});
 const d=await res.json();if(d.error)throw new Error(d.error.message);
 reply=d.choices[0].message.content;gHist.push({role:'assistant',content:reply});
 }else{
+const modelName=await getBestGeminiModel(k,proto);
 mHist.push({role:'user',parts:[{text:t}]});
-const u=proto+'generativelanguage.googleapis'+'.com/v1beta/models/gemini-2.5-flash:generateContent?key='+k;
+const u=proto+'generativelanguage.googleapis'+'.com/v1beta/'+modelName+':generateContent?key='+k;
 const res=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:mHist})});
 const d=await res.json();if(d.error)throw new Error(d.error.message);
 reply=d.candidates[0].content.parts[0].text;mHist.push({role:'model',parts:[{text:reply}]});
