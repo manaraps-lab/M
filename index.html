@@ -2,7 +2,7 @@
                 let reply = '';
                 if (provider === 'groq') {
                     groqHistory.push({ role: 'user', content: text });
-                    const url = ['https://groq.com', 'openai', 'v1', 'chat', 'completions'].join('/');
+const url = 'https://groq.com';
                     const response = await fetch(url, {
                         method: 'POST',
                         headers: {
@@ -20,7 +20,7 @@
                     groqHistory.push({ role: 'assistant', content: reply });
                 } else {
                     geminiHistory.push({ role: 'user', parts: [{ text: text }] });
-                    const url = ['https://googleapis.com', 'v1beta', 'models', 'gemini-2.5-flash:generateContent'].join('/') + '?key=' + apiKey;
+const url = 'https://googleapis.com' + apiKey;
                     const response = await fetch(url, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
