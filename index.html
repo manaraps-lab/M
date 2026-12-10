@@ -39,11 +39,11 @@
             <h2 class="text-xl font-bold mb-4">إعدادات الربط المجاني</h2>
             <label class="block text-sm text-gray-300 mb-1">اختر المزود:</label>
             <select id="providerSelect" class="w-full bg-[#171717] border border-gray-700 rounded-lg p-2.5 mb-4 text-white focus:outline-none focus:border-emerald-500">
-                <option value="gemini">Google Gemini 2.5 Flash (مجاني - AI Studio)</option>
                 <option value="groq">Groq - Llama 3.3 70B (مجاني وسريع جداً)</option>
+                <option value="gemini">Google Gemini 2.5 Flash (مجاني - AI Studio)</option>
             </select>
             <label class="block text-sm text-gray-300 mb-1">مفتاح الربط (API Key):</label>
-            <input type="password" id="apiKeyInput" placeholder="AIzaSy... أو gsk_..." class="w-full bg-[#171717] border border-gray-700 rounded-lg p-2.5 mb-4 text-white focus:outline-none focus:border-emerald-500" dir="ltr">
+            <input type="password" id="apiKeyInput" placeholder="gsk_... أو AIzaSy..." class="w-full bg-[#171717] border border-gray-700 rounded-lg p-2.5 mb-4 text-white focus:outline-none focus:border-emerald-500" dir="ltr">
             <div class="flex justify-end gap-2">
                 <button onclick="toggleSettings()" class="px-4 py-2 bg-gray-700 rounded-lg hover:bg-gray-600 transition">إلغاء</button>
                 <button onclick="saveSettings()" class="px-4 py-2 bg-emerald-600 rounded-lg hover:bg-emerald-500 font-bold transition">حفظ</button>
@@ -84,7 +84,7 @@
 
         window.onload = () => {
             document.getElementById('apiKeyInput').value = localStorage.getItem('ai_api_key') || '';
-            document.getElementById('providerSelect').value = localStorage.getItem('ai_provider') || 'gemini';
+            document.getElementById('providerSelect').value = localStorage.getItem('ai_provider') || 'groq';
         };
 
         function toggleSettings() {
@@ -135,7 +135,7 @@
         async function sendMessage() {
             const text = userInput.value.trim();
             const apiKey = localStorage.getItem('ai_api_key');
-            const provider = localStorage.getItem('ai_provider') || 'gemini';
+            const provider = localStorage.getItem('ai_provider') || 'groq';
 
             if (!text) return;
             if (!apiKey) {
