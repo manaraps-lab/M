@@ -2,181 +2,100 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>موقع أبو نبيل الخطيب</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-  body { background-color: #212121; color: #ececec; display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
-  
-  /* الشريط العلوي */
-  header { background-color: #171717; border-bottom: 1px solid #333; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; z-index: 20; }
-  .logo { display: flex; align-items: center; gap: 8px; font-weight: bold; font-size: 1.05rem; color: #fff; }
-  .dot { width: 10px; height: 10px; background-color: #10a37f; border-radius: 50%; flex-shrink: 0; }
-  .header-btns { display: flex; gap: 8px; }
-  .btn { border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; color: #fff; transition: background 0.2s; }
-  .btn-gray { background-color: #2f2f2f; }
-  .btn-gray:active, .btn-gray:hover { background-color: #424242; }
-  .btn-green { background-color: #10a37f; font-weight: bold; }
-  .btn-green:active, .btn-green:hover { background-color: #0e8c6d; }
-
-  /* القائمة الجانبية لسجل المحادثات */
-  .overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); z-index: 30; }
-  .overlay.show { display: block; }
-  .sidebar { position: fixed; top: 0; right: -280px; width: 270px; height: 100%; background: #171717; border-left: 1px solid #333; z-index: 40; transition: right 0.25s ease; display: flex; flex-direction: column; padding: 16px; }
-  .sidebar.open { right: 0; }
-  .sidebar-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid #333; margin-bottom: 12px; }
-  .sidebar-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
-  .chat-item { display: flex; justify-content: space-between; align-items: center; padding: 10px; border-radius: 8px; background: #212121; cursor: pointer; font-size: 0.85rem; }
-  .chat-item.active { background: #2f2f2f; border: 1px solid #444; }
-  .chat-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 185px; }
-  .del-btn { background: none; border: none; color: #888; cursor: pointer; font-size: 1rem; padding: 2px 6px; }
-  .del-btn:hover { color: #ff6b6b; }
-
-  /* منطقة المحادثة */
-  main { flex: 1; overflow-y: auto; padding: 16px; max-width: 800px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
-  .welcome { text-align: center; color: #999; margin: auto; padding: 20px; }
-  .welcome h2 { color: #fff; margin-bottom: 8px; font-size: 1.45rem; }
-  .msg-row { display: flex; width: 100%; }
-  .msg-user { justify-content: flex-start; }
-  .msg-bot { justify-content: flex-end; }
-  .bubble { padding: 12px 16px; border-radius: 16px; max-width: 86%; line-height: 1.6; white-space: pre-wrap; word-wrap: break-word; font-size: 0.95rem; }
-  .msg-user .bubble { background: #2f2f2f; color: #fff; border-bottom-right-radius: 4px; }
-  .msg-bot .bubble { background: #171717; border: 1px solid #333; color: #ececec; width: 92%; border-bottom-left-radius: 4px; }
-  .bubble img { max-width: 100%; border-radius: 12px; margin-top: 8px; display: block; }
-  .copy-btn { display: inline-block; margin-top: 8px; background: #2f2f2f; color: #ccc; border: none; padding: 5px 10px; border-radius: 6px; font-size: 0.75rem; cursor: pointer; }
-  .copy-btn:hover { background: #444; color: #fff; }
-
-  /* منطقة الإدخال والأدوات */
-  footer { padding: 12px; background: #212121; border-top: 1px solid #2a2a2a; }
-  .input-wrap { max-width: 800px; margin: 0 auto; position: relative; }
-  .tools-menu { display: none; position: absolute; bottom: 64px; right: 0; width: 300px; max-width: 92vw; background: #2f2f2f; border: 1px solid #444; border-radius: 16px; padding: 8px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7); z-index: 25; }
-  .tools-menu.show { display: block; }
-  .tool-item { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 10px; cursor: pointer; transition: background 0.15s; }
-  .tool-item:hover { background: #3d3d3d; }
-  .tool-icon { font-size: 1.25rem; width: 26px; text-align: center; }
-  .tool-title { font-size: 0.9rem; font-weight: bold; color: #fff; display: block; }
-  .tool-desc { font-size: 0.75rem; color: #aaa; display: block; }
-
-  .active-badge { display: none; align-items: center; gap: 8px; background: rgba(16, 163, 127, 0.15); border: 1px solid #10a37f; color: #10a37f; padding: 5px 12px; border-radius: 20px; font-size: 0.82rem; margin-bottom: 8px; width: fit-content; }
-  .active-badge.show { display: flex; }
-  .badge-close { background: none; border: none; color: #10a37f; cursor: pointer; font-weight: bold; font-size: 0.95rem; }
-
-  .input-box { display: flex; align-items: center; gap: 6px; background: #2f2f2f; border-radius: 24px; border: 1px solid #444; padding: 6px 10px; }
-  .icon-btn { background: none; border: none; color: #ccc; width: 38px; height: 38px; border-radius: 50%; cursor: pointer; font-size: 1.3rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .icon-btn:hover { background: #424242; color: #fff; }
-  .mic-active { color: #ff4d4d !important; background: rgba(255, 77, 77, 0.15) !important; }
-  textarea { flex: 1; background: transparent; border: none; color: #fff; font-size: 1rem; resize: none; outline: none; max-height: 120px; padding: 6px; line-height: 1.4; }
-  .send-btn { background: #fff; color: #000; border: none; width: 38px; height: 38px; border-radius: 50%; cursor: pointer; font-weight: bold; font-size: 1.15rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .send-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+body{background:#212121;color:#ececec;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+header{background:#171717;border-bottom:1px solid #333;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:8px;font-weight:bold;font-size:1.05rem;color:#fff}
+.dot{width:10px;height:10px;background:#10a37f;border-radius:50%}
+.btn{border:none;padding:8px 12px;border-radius:8px;cursor:pointer;font-size:.85rem;color:#fff}
+.btn-g{background:#2f2f2f}.btn-gr{background:#10a37f;font-weight:bold}
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:30}.ov.show{display:block}
+.side{position:fixed;top:0;right:-280px;width:270px;height:100%;background:#171717;border-left:1px solid #333;z-index:40;transition:.25s;display:flex;flex-direction:column;padding:16px}
+.side.open{right:0}
+.slist{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.cit{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:8px;background:#212121;cursor:pointer;font-size:.85rem}
+.cit.act{background:#2f2f2f;border:1px solid #444}
+main{flex:1;overflow-y:auto;padding:16px;max-width:800px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.wel{text-align:center;color:#999;margin:auto;padding:20px}.wel h2{color:#fff;margin-bottom:8px}
+.row{display:flex;width:100%}.u{justify-content:flex-start}.b{justify-content:flex-end}
+.bub{padding:12px 16px;border-radius:16px;max-width:86%;line-height:1.6;white-space:pre-wrap;word-wrap:break-word}
+.u .bub{background:#2f2f2f;color:#fff}.b .bub{background:#171717;border:1px solid #333;width:92%}
+.bub img{max-width:100%;border-radius:12px;margin-top:8px;display:block}
+.cp{display:inline-block;margin-top:8px;background:#2f2f2f;color:#ccc;border:none;padding:4px 10px;border-radius:6px;font-size:.75rem;cursor:pointer}
+footer{padding:12px;background:#212121;border-top:1px solid #2a2a2a}
+.wrap{max-width:800px;margin:0 auto;position:relative}
+.menu{display:none;position:absolute;bottom:64px;right:0;width:290px;background:#2f2f2f;border:1px solid #444;border-radius:16px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.7);z-index:25}
+.menu.show{display:block}
+.mit{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;cursor:pointer}.mit:hover{background:#3d3d3d}
+.bdg{display:none;align-items:center;gap:8px;background:rgba(16,163,127,.15);border:1px solid #10a37f;color:#10a37f;padding:4px 12px;border-radius:20px;font-size:.82rem;margin-bottom:8px;width:fit-content}
+.bdg.show{display:flex}
+.box{display:flex;align-items:center;gap:6px;background:#2f2f2f;border-radius:24px;border:1px solid #444;padding:6px 10px}
+.ibtn{background:none;border:none;color:#ccc;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1.3rem}
+.ibtn:hover{background:#424242;color:#fff}
+textarea{flex:1;background:transparent;border:none;color:#fff;font-size:1rem;resize:none;outline:none;max-height:120px;padding:6px}
+.sbtn{background:#fff;color:#000;border:none;width:36px;height:36px;border-radius:50%;cursor:pointer;font-weight:bold;font-size:1.1rem}
 </style>
 </head>
 <body>
-
-<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
-<aside class="sidebar" id="sidebar">
-  <div class="sidebar-head">
-    <strong>سجل المحادثات</strong>
-    <button type="button" class="btn btn-gray" style="padding: 4px 10px;" onclick="toggleSidebar()">✕</button>
-  </div>
-  <div class="sidebar-list" id="historyList"></div>
+<div class="ov" id="ov" onclick="tSide()"></div>
+<aside class="side" id="side">
+<div style="display:flex;justify-content:space-between;align-items:center"><strong>سجل المحادثات</strong><button type="button" class="btn btn-g" style="padding:4px 8px" onclick="tSide()">✕</button></div>
+<div class="slist" id="hList"></div>
 </aside>
-
 <header>
-  <div class="logo"><span class="dot"></span><span>موقع أبو نبيل الخطيب</span></div>
-  <div class="header-btns">
-    <button type="button" class="btn btn-gray" onclick="toggleSidebar()">سجل المحادثات</button>
-    <button type="button" class="btn btn-green" onclick="newChat()">محادثة جديدة</button>
-  </div>
+<div class="logo"><span class="dot"></span><span>موقع أبو نبيل الخطيب</span></div>
+<div style="display:flex;gap:8px"><button type="button" class="btn btn-g" onclick="tSide()">سجل المحادثات</button><button type="button" class="btn btn-gr" onclick="nChat()">محادثة جديدة</button></div>
 </header>
-
-<main id="chatBox">
-  <div class="welcome" id="welcomeScreen">
-    <h2>بماذا تفكر اليوم؟</h2>
-    <p>أهلاً بك في موقع أبو نبيل الخطيب. اضغط على زر (+) بالأسفل لإرفاق الملفات أو إنشاء الصور.</p>
-  </div>
-</main>
-
+<main id="box"><div class="wel" id="wel"><h2>بماذا تفكر اليوم؟</h2><p>أهلاً بك في موقع أبو نبيل الخطيب. اضغط (+) بالأسفل للأدوات والصور والملفات.</p></div></main>
 <footer>
-  <div class="input-wrap">
-    <div class="tools-menu" id="toolsMenu" onclick="event.stopPropagation()">
-      <div class="tool-item" onclick="triggerFile()">
-        <span class="tool-icon">📎</span>
-        <div><span class="tool-title">إرفاق ملف نصي أو كود</span><span class="tool-desc">قراءة وتحليل ملفات txt, html, js, py, json</span></div>
-      </div>
-      <div class="tool-item" onclick="setMode('image', '🖼️ إنشاء صورة')">
-        <span class="tool-icon">🖼️</span>
-        <div><span class="tool-title">إنشاء صورة</span><span class="tool-desc">رسم وتصميم أي صورة بالذكاء الاصطناعي</span></div>
-      </div>
-      <div class="tool-item" onclick="setMode('web', '🌐 البحث على الويب')">
-        <span class="tool-icon">🌐</span>
-        <div><span class="tool-title">البحث على الويب</span><span class="tool-desc">معلومات محدثة وإجابات دقيقة</span></div>
-      </div>
-      <div class="tool-item" onclick="setMode('deep', '🔭 البحث التفصيلي')">
-        <span class="tool-icon">🔭</span>
-        <div><span class="tool-title">البحث التفصيلي</span><span class="tool-desc">إعداد تقرير شامل ومنظم</span></div>
-      </div>
-      <div class="tool-item" onclick="setMode('think', '🧠 التفكير العميق')">
-        <span class="tool-icon">🧠</span>
-        <div><span class="tool-title">التفكير العميق</span><span class="tool-desc">تحليل منطقي خطوة بخطوة</span></div>
-      </div>
-    </div>
-
-    <input type="file" id="fileInput" style="display: none;" accept=".txt,.md,.csv,.json,.html,.css,.js,.py" onchange="handleFile(event)">
-
-    <div class="active-badge" id="activeBadge">
-      <span id="badgeText"></span>
-      <button type="button" class="badge-close" onclick="clearMode()">✕</button>
-    </div>
-
-    <div class="input-box">
-      <button type="button" class="icon-btn" id="plusBtn" onclick="toggleTools(event)" title="الأدوات">+</button>
-      <textarea id="userInput" rows="1" placeholder="اسأل موقع أبو نبيل الخطيب..." onkeydown="handleKey(event)"></textarea>
-      <button type="button" class="icon-btn" id="micBtn" onclick="startVoice()" title="تحدث">🎤</button>
-      <button type="button" class="send-btn" id="sendBtn" onclick="sendMessage()" title="إرسال">↑</button>
-    </div>
-  </div>
+<div class="wrap">
+<div class="menu" id="menu" onclick="event.stopPropagation()">
+<div class="mit" onclick="document.getElementById('fIn').click()"><span>📎</span><div><b>إرفاق ملف</b><br><small style="color:#aaa">تحليل النصوص والأكواد</small></div></div>
+<div class="mit" onclick="sMode('img','🖼️ إنشاء صورة')"><span>🖼️</span><div><b>إنشاء صورة</b><br><small style="color:#aaa">رسم أي شيء بالذكاء الاصطناعي</small></div></div>
+<div class="mit" onclick="sMode('web','🌐 بحث الويب')"><span>🌐</span><div><b>البحث على الويب</b><br><small style="color:#aaa">معلومات محدثة</small></div></div>
+<div class="mit" onclick="sMode('deep','🔭 بحث تفصيلي')"><span>🔭</span><div><b>البحث التفصيلي</b><br><small style="color:#aaa">تقرير شامل ومنظم</small></div></div>
+<div class="mit" onclick="sMode('think','🧠 تفكير عميق')"><span>🧠</span><div><b>التفكير العميق</b><br><small style="color:#aaa">تحليل منطقي معمق</small></div></div>
+</div>
+<input type="file" id="fIn" style="display:none" accept=".txt,.md,.csv,.json,.html,.css,.js,.py" onchange="onF(event)">
+<div class="bdg" id="bdg"><span id="bTxt"></span><button type="button" style="background:none;border:none;color:#10a37f;cursor:pointer;font-weight:bold" onclick="cMode()">✕</button></div>
+<div class="box">
+<button type="button" class="ibtn" onclick="tMenu(event)">+</button>
+<textarea id="inp" rows="1" placeholder="اسأل موقع أبو نبيل الخطيب..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();go();}"></textarea>
+<button type="button" class="ibtn" onclick="mic()">🎤</button>
+<button type="button" class="sbtn" id="sBtn" onclick="go()">↑</button>
+</div>
+</div>
 </footer>
-
 <script>
-  let sessions = [];
-  try {
-    sessions = JSON.parse(localStorage.getItem('abu_nabil_v4') || '[]');
-  } catch (e) {
-    sessions = [];
-  }
-
-  let currentId = null;
-  let activeMode = 'chat';
-  let fileContent = '';
-  let fileName = '';
-  let isSending = false;
-
-  const chatBox = document.getElementById('chatBox');
-  const userInput = document.getElementById('userInput');
-  const toolsMenu = document.getElementById('toolsMenu');
-
-  window.onload = function() {
-    if (sessions.length > 0) {
-      loadSession(sessions[0].id);
-    }
-    renderSidebar();
-  };
-
-  function toggleTools(e) {
-    e.stopPropagation();
-    toolsMenu.classList.toggle('show');
-  }
-
-  document.addEventListener('click', function() {
-    toolsMenu.classList.remove('show');
-  });
-
-  function triggerFile() {
-    toolsMenu.classList.remove('show');
-    document.getElementById('fileInput').click();
-  }
-
-  function setMode(mode, label) {
-
-**`</html>`**.
-    
+let ss=new Array(),cid=null,md='chat',ft='',fn='';
+try{const raw=localStorage.getItem('abunabil_v5');if(raw)ss=JSON.parse(raw);}catch(e){}
+const bx=document.getElementById('box'),ip=document.getElementById('inp'),mn=document.getElementById('menu');
+window.onload=()=>{if(ss.length)ld(ss.at(0).id);rSide();};
+function tMenu(e){e.stopPropagation();mn.classList.toggle('show');}
+document.addEventListener('click',()=>mn.classList.remove('show'));
+function sMode(m,l){md=m;document.getElementById('bTxt').textContent=l;document.getElementById('bdg').classList.add('show');mn.classList.remove('show');ip.focus();}
+function cMode(){md='chat';ft='';fn='';document.getElementById('bdg').classList.remove('show');}
+function onF(e){const f=e.target.files.item(0);if(!f)return;const r=new FileReader();r.onload=ev=>{ft=ev.target.result.slice(0,12000);fn=f.name;sMode('file','📎 '+f.name);};r.readAsText(f);e.target.value='';}
+function mic(){const S=window.SpeechRecognition||window.webkitSpeechRecognition;if(!S){alert('متصفحك لا يدعم الصوت');return;}const r=new S();r.lang='ar-SA';r.onresult=e=>{ip.value+=(ip.value?' ':'')+e.results.item(0).item(0).transcript;};r.start();}
+function tSide(){document.getElementById('side').classList.toggle('open');document.getElementById('ov').classList.toggle('show');rSide();}
+function sv(){try{localStorage.setItem('abunabil_v5',JSON.stringify(ss));}catch(e){}rSide();}
+function rSide(){const l=document.getElementById('hList');l.innerHTML='';if(!ss.length){l.innerHTML='<p style="color:#777;font-size:.85rem;text-align:center">لا توجد محادثات</p>';return;}ss.forEach(s=>{const d=document.createElement('div');d.className='cit'+(s.id===cid?' act':'');const t=document.createElement('span');t.style.cssText='overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:180px';t.textContent=s.t;t.onclick=()=>{ld(s.id);tSide();};const x=document.createElement('button');x.style.cssText='background:none;border:none;color:#888;cursor:pointer';x.textContent='🗑';x.onclick=e=>{e.stopPropagation();dl(s.id);};d.append(t,x);l.appendChild(d);});}
+function nChat(){cid=null;cMode();bx.innerHTML='<div class="wel" id="wel"><h2>بماذا تفكر اليوم؟</h2><p>تم بدء محادثة جديدة. اضغط (+) بالأسفل للأدوات.</p></div>';rSide();}
+function ld(id){const s=ss.find(x=>x.id===id);if(!s)return;cid=id;bx.innerHTML='';if(!s.m||!s.m.length){nChat();return;}s.m.forEach(m=>{if(m.i)addI(m.c);else addM(m.r==='user'?'u':'b',m.d||m.c,m.r==='assistant');});rSide();}
+function dl(id){ss=ss.filter(x=>x.id!==id);sv();if(cid===id){if(ss.length)ld(ss.at(0).id);else nChat();}}
+function addM(r,t,cp){const w=document.getElementById('wel');if(w)w.remove();const rw=document.createElement('div');rw.className='row '+r;const b=document.createElement('div');b.className='bub';const sp=document.createElement('div');sp.textContent=t;b.appendChild(sp);if(r==='b'&&cp){const c=document.createElement('button');c.className='cp';c.textContent='نسخ';c.onclick=()=>{navigator.clipboard.writeText(sp.textContent);c.textContent='تم ✓';setTimeout(()=>c.textContent='نسخ',2000);};b.appendChild(c);}rw.appendChild(b);bx.appendChild(rw);bx.scrollTop=bx.scrollHeight;return{b,sp};}
+function addI(u){const w=document.getElementById('wel');if(w)w.remove();const rw=document.createElement('div');rw.className='row b';const b=document.createElement('div');b.className='bub';const i=document.createElement('img');i.src=u;b.appendChild(i);rw.appendChild(b);bx.appendChild(rw);bx.scrollTop=bx.scrollHeight;}
+async function go(){
+const t=ip.value.trim();if(!t&&!ft)return;
+if(!cid){cid=Date.now().toString();ss.unshift({id:cid,t:(t||fn).slice(0,28),m:new Array()});}
+const s=ss.find(x=>x.id===cid),m=md,f1=ft,f2=fn;ip.value='';cMode();
+let dp=t,pr=t;
+if(m==='file'&&f1){dp='[ملف: '+f2+']\n'+(t||'تحليل الملف');pr='حلل الملف ('+f2+') وأجب: '+(t||'اشرح المحتوى')+'\n\n'+f1;}
+else if(m==='web')pr='ابحث في أحدث المعلومات وأجب بدقة: '+t;
+else if(m==='deep')pr='أعدّ تقريراً تفصيلياً وشاملاً ومنظماً حول: '+t;
+else if(m==='think')pr='فكّر بعمق وخطوة بخطوة قبل الإجابة الدقيقة على: '+t;
+ </html>
+ 
