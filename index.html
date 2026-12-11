@@ -10,6 +10,9 @@ body{background:#212121;color:#ececec;display:flex;flex-direction:column;height:
 header{background:#171717;border-bottom:1px solid #333;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
 .logo{display:flex;align-items:center;gap:8px;font-weight:bold;font-size:1.1rem}
 .dot{width:10px;height:10px;background:#10a37f;border-radius:50%}
+.btn{border:none;padding:8px 12px;border-radius:8px;cursor:pointer;font-size:.85rem;color:#fff}
+.btn-gray{background:#2f2f2f}
+.btn-gray:hover{background:#424242}
 main{flex:1;overflow-y:auto;padding:16px;max-width:800px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:14px}
 .welcome{text-align:center;color:#999;margin:auto;padding:20px}
 .welcome h2{color:#fff;margin-bottom:8px;font-size:1.4rem}
@@ -29,6 +32,7 @@ textarea{flex:1;background:transparent;border:none;color:#fff;font-size:1rem;res
 <body>
 <header>
 <div class="logo"><span class="dot"></span><span>موقع أبو نبيل الخطيب</span></div>
+<button type="button" class="btn btn-gray" onclick="clearChat()">محادثة جديدة</button>
 </header>
 <main id="chatContainer">
 <div class="welcome" id="welcomeScreen">
@@ -50,6 +54,10 @@ if(history.length>0){
 history.forEach(m=>addMsg(m.role==='user'?'u':'b',m.content,false));
 }
 };
+function clearChat(){
+history=[];localStorage.removeItem('abu_nabil_chat');
+chatBox.innerHTML='<div class="welcome" id="welcomeScreen"><h2>أهلاً بك في موقع أبو نبيل الخطيب</h2><p>تم بدء محادثة جديدة.</p></div>';
+}
 function copyText(btn,text){
 navigator.clipboard.writeText(text);
 btn.textContent='تم النسخ ✓';
