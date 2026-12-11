@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>برنامج أبو نبيل الخطيب</title>
+<title>موقع أبو نبيل الخطيب</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
 body{background:#212121;color:#ececec;display:flex;flex-direction:column;height:100vh}
@@ -21,12 +21,14 @@ header{background:#171717;border-bottom:1px solid #333;padding:14px 20px;display
 .note{font-size:.8rem;color:#aaa;margin-bottom:14px;line-height:1.4}
 main{flex:1;overflow-y:auto;padding:16px;max-width:800px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:14px}
 .welcome{text-align:center;color:#999;margin:auto;padding:20px}
-.welcome h2{color:#fff;margin-bottom:8px}
+.welcome h2{color:#fff;margin-bottom:8px;font-size:1.4rem}
 .msg-row{display:flex;width:100%}
 .msg-user{justify-content:flex-start}.msg-bot{justify-content:flex-end}
-.bubble{padding:12px 16px;border-radius:16px;max-width:85%;line-height:1.6;white-space:pre-wrap;word-wrap:break-word}
+.bubble{padding:12px 16px;border-radius:16px;max-width:85%;line-height:1.6;white-space:pre-wrap;word-wrap:break-word;position:relative}
 .msg-user .bubble{background:#2f2f2f;color:#fff}
 .msg-bot .bubble{background:#171717;border:1px solid #333;color:#ececec;width:92%}
+.copy-btn{display:inline-block;margin-top:8px;background:#2f2f2f;color:#ccc;border:none;padding:4px 10px;border-radius:6px;font-size:.75rem;cursor:pointer}
+.copy-btn:hover{background:#444;color:#fff}
 footer{padding:12px;background:#212121}
 .input-box{max-width:800px;margin:0 auto;display:flex;align-items:center;background:#2f2f2f;border-radius:16px;border:1px solid #444;padding:8px 12px}
 textarea{flex:1;background:transparent;border:none;color:#fff;font-size:1rem;resize:none;outline:none;max-height:120px;padding:6px}
@@ -35,15 +37,15 @@ textarea{flex:1;background:transparent;border:none;color:#fff;font-size:1rem;res
 </head>
 <body>
 <header>
-<div class="logo"><span class="dot"></span><span>أبو نبيل الخطيب</span></div>
+<div class="logo"><span class="dot"></span><span>موقع أبو نبيل الخطيب</span></div>
 <div style="display:flex;gap:8px">
 <button type="button" class="btn btn-gray" onclick="clearChat()">محادثة جديدة</button>
-<button type="button" class="btn btn-green" onclick="toggleSettings()">المزود والمفتاح</button>
+<button type="button" class="btn btn-green" onclick="toggleSettings()">الإعدادات</button>
 </div>
 </header>
 <div id="settingsModal" class="modal">
 <div class="modal-box">
-<h2>إعدادات التشغيل المجاني</h2>
+<h2>إعدادات موقع أبو نبيل الخطيب</h2>
 <label>اختر طريقة التشغيل:</label>
 <select id="providerSelect">
 <option value="free_open">مجاني مفتوح (بدون مفتاح API وبدون حدود)</option>
@@ -53,7 +55,7 @@ textarea{flex:1;background:transparent;border:none;color:#fff;font-size:1rem;res
 </select>
 <label>مفتاح الربط (اختياري للوضع المفتوح):</label>
 <input type="password" id="apiKeyInput" placeholder="اتركه فارغاً للوضع المجاني المفتوح..." dir="ltr">
-<p class="note">الوضع المجاني المفتوح يعمل مباشرة بدون تسجيل أو قيود زمنية. يمكنك إضافة مفتاح Groq أو OpenRouter لسرعة أعلى.</p>
+<p class="note">الموقع يعمل مجاناً ومباشرة بدون تسجيل أو قيود زمنية. يمكنك إضافة مفتاح خاص لسرعة أعلى.</p>
 <div style="display:flex;justify-content:flex-end;gap:8px">
 <button type="button" class="btn btn-gray" onclick="toggleSettings()">إلغاء</button>
 <button type="button" class="btn btn-green" onclick="saveSettings()">حفظ</button>
@@ -62,8 +64,8 @@ textarea{flex:1;background:transparent;border:none;color:#fff;font-size:1rem;res
 </div>
 <main id="chatContainer">
 <div class="welcome" id="welcomeScreen">
-<h2>كيف يمكنني مساعدتك اليوم؟</h2>
-<p>الموقع جاهز للعمل مباشرة ومجاناً بدون قيود. اكتب رسالتك بالأسفل للبدء فوراً!</p>
+<h2>أهلاً بك في موقع أبو نبيل الخطيب</h2>
+<p>مساعدك الذكي المجاني والمفتوح بدون قيود. اكتب سؤالك أو طلبك بالأسفل للبدء فوراً!</p>
 </div>
 </main>
 <footer>
@@ -73,11 +75,14 @@ textarea{flex:1;background:transparent;border:none;color:#fff;font-size:1rem;res
 </div>
 </footer>
 <script>
-let history=[],cachedModel='';
+let history=JSON.parse(localStorage.getItem('abu_nabil_chat')||'[]'),cachedModel='';
 const chatBox=document.getElementById('chatContainer'),inp=document.getElementById('userInput');
 window.onload=()=>{
 document.getElementById('apiKeyInput').value=localStorage.getItem('ai_api_key')||'';
 document.getElementById('providerSelect').value=localStorage.getItem('ai_provider')||'free_open';
+if(history.length>0){
+history.forEach(m=>addMsg(m.role==='user'?'u':'b',m.content,false));
+}
 };
 function toggleSettings(){document.getElementById('settingsModal').classList.toggle('show')}
 function saveSettings(){
@@ -89,17 +94,29 @@ else if(k.startsWith('AIza'))p='gemini';
 else if(!k)p='free_open';
 document.getElementById('providerSelect').value=p;
 localStorage.setItem('ai_api_key',k);localStorage.setItem('ai_provider',p);
-cachedModel='';toggleSettings();alert('تم حفظ الإعدادات!');
+cachedModel='';toggleSettings();alert('تم حفظ الإعدادات بنجاح!');
 }
 function clearChat(){
-history=[];
-chatBox.innerHTML='<div class="welcome" id="welcomeScreen"><h2>تم بدء محادثة جديدة</h2></div>';
+history=[];localStorage.removeItem('abu_nabil_chat');
+chatBox.innerHTML='<div class="welcome" id="welcomeScreen"><h2>أهلاً بك في موقع أبو نبيل الخطيب</h2><p>تم بدء محادثة جديدة.</p></div>';
 }
-function addMsg(r,t){
+function copyText(btn,text){
+navigator.clipboard.writeText(text);
+btn.textContent='تم النسخ ✓';
+setTimeout(()=>btn.textContent='نسخ النص',2000);
+}
+function addMsg(r,t,withCopy=true){
 const w=document.getElementById('welcomeScreen');if(w)w.remove();
 const row=document.createElement('div');row.className='msg-row '+(r==='u'?'msg-user':'msg-bot');
-const b=document.createElement('div');b.className='bubble';b.textContent=t;
-row.appendChild(b);chatBox.appendChild(row);chatBox.scrollTop=chatBox.scrollHeight;return b;
+const b=document.createElement('div');b.className='bubble';
+const span=document.createElement('div');span.textContent=t;
+b.appendChild(span);
+if(r==='b'&&withCopy){
+const cBtn=document.createElement('button');cBtn.className='copy-btn';cBtn.textContent='نسخ النص';
+cBtn.onclick=()=>copyText(cBtn,span.textContent);
+b.appendChild(cBtn);
+}
+row.appendChild(b);chatBox.appendChild(row);chatBox.scrollTop=chatBox.scrollHeight;return {bubble:b,textEl:span};
 }
 async function getAutoModel(p,k,proto){
 if(cachedModel)return cachedModel;
@@ -121,7 +138,7 @@ const t=inp.value.trim(),k=localStorage.getItem('ai_api_key')||'';
 let p=localStorage.getItem('ai_provider')||'free_open';
 if(!t)return;
 if(p!=='free_open'&&!k)p='free_open';
-inp.value='';addMsg('u',t);const bot=addMsg('b','جاري التفكير...');
+inp.value='';addMsg('u',t,false);const bot=addMsg('b','جاري التفكير...',false);
 history.push({role:'user',content:t});
 try{
 let reply='';
@@ -151,10 +168,14 @@ const d=await res.json();if(d.error)throw new Error(d.error.message);
 reply=d.candidates[0].content.parts[0].text;
 }
 history.push({role:'assistant',content:reply});
-bot.textContent=reply;
+localStorage.setItem('abu_nabil_chat',JSON.stringify(history));
+bot.textEl.textContent=reply;
+const cBtn=document.createElement('button');cBtn.className='copy-btn';cBtn.textContent='نسخ النص';
+cBtn.onclick=()=>copyText(cBtn,reply);
+bot.bubble.appendChild(cBtn);
 }catch(e){
 history.pop();
-bot.style.color='#ff6b6b';bot.textContent='خطأ: '+e.message;
+bot.textEl.style.color='#ff6b6b';bot.textEl.textContent='خطأ: '+e.message;
 }
 chatBox.scrollTop=chatBox.scrollHeight;
 }
