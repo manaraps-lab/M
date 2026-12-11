@@ -10,19 +10,16 @@ body{background:#212121;color:#ececec;display:flex;flex-direction:column;height:
 header{background:#171717;border-bottom:1px solid #333;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;z-index:20}
 .logo{display:flex;align-items:center;gap:8px;font-weight:bold;font-size:1.05rem}
 .dot{width:10px;height:10px;background:#10a37f;border-radius:50%}
-.header-btns{display:flex;gap:8px}
-.btn{border:none;padding:8px 12px;border-radius:8px;cursor:pointer;font-size:.85rem;color:#fff;transition:.2s}
-.btn-gray{background:#2f2f2f}.btn-gray:hover{background:#424242}
-.btn-green{background:#10a37f;font-weight:bold}.btn-green:hover{background:#0e8c6d}
+.btn{border:none;padding:8px 12px;border-radius:8px;cursor:pointer;font-size:.85rem;color:#fff}
+.btn-gray{background:#2f2f2f}.btn-green{background:#10a37f;font-weight:bold}
 .sidebar{position:fixed;top:0;right:-280px;width:270px;height:100%;background:#171717;border-left:1px solid #333;z-index:40;transition:.3s;display:flex;flex-direction:column;padding:16px}
 .sidebar.open{right:0}
 .sidebar-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid #333;margin-bottom:12px}
 .sidebar-list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
 .chat-item{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:8px;background:#212121;cursor:pointer;font-size:.85rem}
-.chat-item:hover,.chat-item.active{background:#2f2f2f}
+.chat-item.active{background:#2f2f2f}
 .chat-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:185px}
-.del-btn{background:transparent;border:none;color:#888;cursor:pointer;font-size:1rem;padding:0 4px}
-.del-btn:hover{color:#ff6b6b}
+.del-btn{background:none;border:none;color:#888;cursor:pointer;font-size:1rem}
 .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:30}
 .overlay.show{display:block}
 main{flex:1;overflow-y:auto;padding:16px;max-width:800px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:14px}
@@ -30,162 +27,78 @@ main{flex:1;overflow-y:auto;padding:16px;max-width:800px;width:100%;margin:0 aut
 .welcome h2{color:#fff;margin-bottom:8px;font-size:1.5rem}
 .msg-row{display:flex;width:100%}
 .msg-user{justify-content:flex-start}.msg-bot{justify-content:flex-end}
-.bubble{padding:12px 16px;border-radius:16px;max-width:85%;line-height:1.6;white-space:pre-wrap;word-wrap:break-word;position:relative}
+.bubble{padding:12px 16px;border-radius:16px;max-width:85%;line-height:1.6;white-space:pre-wrap;word-wrap:break-word}
 .msg-user .bubble{background:#2f2f2f;color:#fff}
 .msg-bot .bubble{background:#171717;border:1px solid #333;color:#ececec;width:92%}
 .bubble img{max-width:100%;border-radius:12px;margin-top:8px;display:block}
 .copy-btn{display:inline-block;margin-top:8px;background:#2f2f2f;color:#ccc;border:none;padding:4px 10px;border-radius:6px;font-size:.75rem;cursor:pointer}
-.copy-btn:hover{background:#444;color:#fff}
-footer{padding:12px;background:#212121;position:relative}
-.input-wrapper{max-width:800px;margin:0 auto;position:relative}
-.tools-menu{display:none;position:absolute;bottom:68px;right:0;width:310px;max-width:95vw;background:#2f2f2f;border:1px solid #444;border-radius:16px;padding:8px;box-shadow:0 10px 25px rgba(0,0,0,.6);z-index:25}
+footer{padding:12px;background:#212121}
+.input-wrap{max-width:800px;margin:0 auto;position:relative}
+.tools-menu{display:none;position:absolute;bottom:64px;right:0;width:300px;max-width:94vw;background:#2f2f2f;border:1px solid #444;border-radius:16px;padding:8px;box-shadow:0 10px 25px rgba(0,0,0,.6);z-index:25}
 .tools-menu.show{display:block}
-.tool-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;cursor:pointer;transition:.15s}
+.tool-item{display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;cursor:pointer}
 .tool-item:hover{background:#3d3d3d}
 .tool-icon{font-size:1.2rem;width:24px;text-align:center}
-.tool-info{display:flex;flex-direction:column}
-.tool-title{font-size:.9rem;font-weight:bold;color:#fff}
-.tool-desc{font-size:.75rem;color:#aaa}
-.active-badge{display:none;align-items:center;gap:6px;background:#10a37f22;border:1px solid #10a37f;color:#10a37f;padding:4px 10px;border-radius:20px;font-size:.8rem;margin-bottom:8px;width:fit-content}
-.active-badge.show{display:flex}
-.badge-close{background:none;border:none;color:#10a37f;cursor:pointer;font-weight:bold;font-size:.9rem}
+.tool-title{font-size:.9rem;font-weight:bold;color:#fff;display:block}
+.tool-desc{font-size:.75rem;color:#aaa;display:block}
+.badge{display:none;align-items:center;gap:6px;background:#10a37f22;border:1px solid #10a37f;color:#10a37f;padding:4px 10px;border-radius:20px;font-size:.8rem;margin-bottom:8px;width:fit-content}
+.badge.show{display:flex}
 .input-box{display:flex;align-items:center;gap:6px;background:#2f2f2f;border-radius:24px;border:1px solid #444;padding:6px 10px}
-.plus-btn,.mic-btn{background:transparent;border:none;color:#ccc;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1.3rem;display:flex;align-items:center;justify-content:center;transition:.2s}
-.plus-btn:hover,.mic-btn:hover{background:#424242;color:#fff}
-.mic-btn.recording{color:#ff4d4d;background:#ff4d4d22;animation:pulse 1s infinite}
-@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.1)}100%{transform:scale(1)}}
+.icon-btn{background:none;border:none;color:#ccc;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+.icon-btn:hover{background:#424242;color:#fff}
+.mic-on{color:#ff4d4d!important;background:#ff4d4d22!important}
 textarea{flex:1;background:transparent;border:none;color:#fff;font-size:1rem;resize:none;outline:none;max-height:120px;padding:6px}
-.send-btn{background:#fff;color:#000;border:none;width:36px;height:36px;border-radius:50%;cursor:pointer;font-weight:bold;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
-.send-btn:hover{background:#ddd}
+.send-btn{background:#fff;color:#000;border:none;width:36px;height:36px;border-radius:50%;cursor:pointer;font-weight:bold;font-size:1.1rem}
 </style>
 </head>
 <body>
-<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+<div class="overlay" id="overlay" onclick="toggleSide()"></div>
 <aside class="sidebar" id="sidebar">
-<div class="sidebar-head">
-<strong>سجل المحادثات</strong>
-<button type="button" class="btn btn-gray" style="padding:4px 8px" onclick="toggleSidebar()">✕</button>
-</div>
-<div class="sidebar-list" id="historyList"></div>
+<div class="sidebar-head"><strong>سجل المحادثات</strong><button type="button" class="btn btn-gray" style="padding:4px 8px" onclick="toggleSide()">✕</button></div>
+<div class="sidebar-list" id="histList"></div>
 </aside>
 <header>
 <div class="logo"><span class="dot"></span><span>موقع أبو نبيل الخطيب</span></div>
-<div class="header-btns">
-<button type="button" class="btn btn-gray" onclick="toggleSidebar()">سجل المحادثات</button>
+<div style="display:flex;gap:8px">
+<button type="button" class="btn btn-gray" onclick="toggleSide()">سجل المحادثات</button>
 <button type="button" class="btn btn-green" onclick="newChat()">محادثة جديدة</button>
 </div>
 </header>
-<main id="chatContainer">
-<div class="welcome" id="welcomeScreen">
-<h2>بماذا تفكر اليوم؟</h2>
-<p>أهلاً بك في موقع أبو نبيل الخطيب. استخدم زر (+) بالأسفل للأدوات والصور والملفات.</p>
-</div>
+<main id="chatBox">
+<div class="welcome" id="welcome"><h2>بماذا تفكر اليوم؟</h2><p>أهلاً بك في موقع أبو نبيل الخطيب. اضغط على (+) بالأسفل للأدوات والصور والملفات.</p></div>
 </main>
 <footer>
-<div class="input-wrapper">
+<div class="input-wrap">
 <div class="tools-menu" id="toolsMenu">
-<div class="tool-item" onclick="document.getElementById('fileInput').click()">
-<span class="tool-icon">📎</span>
-<div class="tool-info"><span class="tool-title">إرفاق ملف نصي</span><span class="tool-desc">رفع ملفات النصوص والأكواد لتحليلها</span></div>
+<div class="tool-item" onclick="document.getElementById('fInp').click()"><span class="tool-icon">📎</span><div><span class="tool-title">إرفاق ملف نصي</span><span class="tool-desc">رفع ملفات النصوص والأكواد لتحليلها</span></div></div>
+<div class="tool-item" onclick="setMode('image','🖼️ إنشاء صورة')"><span class="tool-icon">🖼️</span><div><span class="tool-title">إنشاء صورة</span><span class="tool-desc">تصوّر ورسم أي شيء بالذكاء الاصطناعي</span></div></div>
+<div class="tool-item" onclick="setMode('web','🌐 البحث على الويب')"><span class="tool-icon">🌐</span><div><span class="tool-title">البحث على الويب</span><span class="tool-desc">ابحث عن أخبار ومعلومات محدثة</span></div></div>
+<div class="tool-item" onclick="setMode('deep','🔭 البحث التفصيلي')"><span class="tool-icon">🔭</span><div><span class="tool-title">البحث التفصيلي</span><span class="tool-desc">الحصول على تقرير شامل ومفصل</span></div></div>
+<div class="tool-item" onclick="setMode('think','🧠 التفكير العميق')"><span class="tool-icon">🧠</span><div><span class="tool-title">التفكير العميق</span><span class="tool-desc">تحليل منطقي لإجابات دقيقة</span></div></div>
 </div>
-<div class="tool-item" onclick="selectMode('image','🖼️ إنشاء صورة')">
-<span class="tool-icon">🖼️</span>
-<div class="tool-info"><span class="tool-title">إنشاء صورة</span><span class="tool-desc">تصوّر ورسم أي شيء بالذكاء الاصطناعي</span></div>
-</div>
-<div class="tool-item" onclick="selectMode('web','🌐 البحث على الويب')">
-<span class="tool-icon">🌐</span>
-<div class="tool-info"><span class="tool-title">البحث على الويب</span><span class="tool-desc">ابحث عن أخبار ومعلومات في الوقت الفعلي</span></div>
-</div>
-<div class="tool-item" onclick="selectMode('deep','🔭 البحث التفصيلي')">
-<span class="tool-icon">🔭</span>
-<div class="tool-info"><span class="tool-title">البحث التفصيلي</span><span class="tool-desc">الحصول على تقرير شامل ومفصل</span></div>
-</div>
-<div class="tool-item" onclick="selectMode('think','🧠 التفكير العميق')">
-<span class="tool-icon">🧠</span>
-<div class="tool-info"><span class="tool-title">التفكير العميق</span><span class="tool-desc">تحليل منطقي معمّق للحصول على إجابات دقيقة</span></div>
-</div>
-</div>
-<input type="file" id="fileInput" style="display:none" accept=".txt,.md,.csv,.json,.html,.css,.js,.py" onchange="handleFileUpload(event)">
-<div class="active-badge" id="activeBadge">
-<span id="badgeText"></span>
-<button type="button" class="badge-close" onclick="clearMode()">✕</button>
-</div>
+<input type="file" id="fInp" style="display:none" accept=".txt,.md,.csv,.json,.html,.css,.js,.py" onchange="onFile(event)">
+<div class="badge" id="badge"><span id="badgeTxt"></span><button type="button" style="background:none;border:none;color:#10a37f;cursor:pointer;font-weight:bold" onclick="clrMode()">✕</button></div>
 <div class="input-box">
-<button type="button" class="plus-btn" onclick="toggleTools()" title="الأدوات">+</button>
-<textarea id="userInput" rows="1" placeholder="اسأل موقع أبو نبيل الخطيب..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage();}"></textarea>
-<button type="button" class="mic-btn" id="micBtn" onclick="toggleVoice()" title="تحدث">🎤</button>
-<button type="button" class="send-btn" onclick="sendMessage()" title="إرسال">↑</button>
+<button type="button" class="icon-btn" onclick="toggleTools()">+</button>
+<textarea id="uInp" rows="1" placeholder="اسأل موقع أبو نبيل الخطيب..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();send();}"></textarea>
+<button type="button" class="icon-btn" id="micBtn" onclick="voice()">🎤</button>
+<button type="button" class="send-btn" onclick="send()">↑</button>
 </div>
 </div>
 </footer>
 <script>
-let sessions=JSON.parse(localStorage.getItem('abu_nabil_sessions')||'[]');
-let currentId=null,activeMode='chat',attachedFileText='',attachedFileName='';
-const chatBox=document.getElementById('chatContainer'),inp=document.getElementById('userInput');
-
-window.onload=()=>{
-if(sessions.length>0)loadSession(sessions[0].id);
-renderSidebar();
-};
-
-function toggleTools(){
-document.getElementById('toolsMenu').classList.toggle('show');
-}
-
-document.addEventListener('click',(e)=>{
-if(!e.target.closest('.plus-btn')&&!e.target.closest('.tools-menu')){
-document.getElementById('toolsMenu').classList.remove('show');
-}
-});
-
-function selectMode(mode,label){
-activeMode=mode;
-document.getElementById('badgeText').textContent=label;
-document.getElementById('activeBadge').classList.add('show');
-document.getElementById('toolsMenu').classList.remove('show');
-inp.focus();
-}
-
-function clearMode(){
-activeMode='chat';attachedFileText='';attachedFileName='';
-document.getElementById('activeBadge').classList.remove('show');
-}
-
-function handleFileUpload(e){
-const file=e.target.files[0];
-if(!file)return;
-const reader=new FileReader();
-reader.onload=(ev)=>{
-attachedFileText=ev.target.result.slice(0,12000);
-attachedFileName=file.name;
-selectMode('file','📎 ملف: '+file.name);
-};
-reader.readAsText(file);
-e.target.value='';
-}
-
-function toggleVoice(){
-const SpeechRec=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!SpeechRec){alert('متصفحك لا يدعم الإدخال الصوتي المباشر');return;}
-const rec=new SpeechRec();
-rec.lang='ar-SA';
-const btn=document.getElementById('micBtn');
-btn.classList.add('recording');
-rec.onresult=(e)=>{inp.value+=(inp.value?' ':'')+e.results[0][0].transcript;};
-rec.onend=()=>btn.classList.remove('recording');
-rec.onerror=()=>btn.classList.remove('recording');
-rec.start();
-}
-
-function toggleSidebar(){
-document.getElementById('sidebar').classList.toggle('open');
-document.getElementById('overlay').classList.toggle('show');
-renderSidebar();
-}
-
-function saveSessions(){
-localStorage.setItem('abu_nabil_sessions',JSON.stringify(sessions));
-renderSidebar();
-}
-
-function renderSidebar(){
+let sessions=JSON.parse(localStorage.getItem('abu_nabil_v2')||'[]'),curId=null,mode='chat',fTxt='',fName='';
+const box=document.getElementById('chatBox'),inp=document.getElementById('uInp');
+window.onload=()=>{if(sessions.length)loadSess(sessions[0].id);renderSide();};
+function toggleTools(){document.getElementById('toolsMenu').classList.toggle('show');}
+document.addEventListener('click',e=>{if(!e.target.closest('.icon-btn')&&!e.target.closest('.tools-menu'))document.getElementById('toolsMenu').classList.remove('show');});
+function setMode(m,lbl){mode=m;document.getElementById('badgeTxt').textContent=lbl;document.getElementById('badge').classList.add('show');document.getElementById('toolsMenu').classList.remove('show');inp.focus();}
+function clrMode(){mode='chat';fTxt='';fName='';document.getElementById('badge').classList.remove('show');}
+function onFile(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{fTxt=ev.target.result.slice(0,12000);fName=f.name;setMode('file','📎 ملف: '+f.name);};r.readAsText(f);e.target.value='';}
+function voice(){const S=window.SpeechRecognition||window.webkitSpeechRecognition;if(!S){alert('المتصفح لا يدعم الصوت');return;}const r=new S();r.lang='ar-SA';const b=document.getElementById('micBtn');b.classList.add('mic-on');r.onresult=e=>{inp.value+=(inp.value?' ':'')+e.results[0][0].transcript;};r.onend=()=>b.classList.remove('mic-on');r.onerror=()=>b.classList.remove('mic-on');r.start();}
+function toggleSide(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('overlay').classList.toggle('show');renderSide();}
+function save(){localStorage.setItem('abu_nabil_v2',JSON.stringify(sessions));renderSide();}
+function renderSide(){const l=document.getElementById('histList');l.innerHTML='';if(!sessions.length){l.innerHTML='<p style="color:#777;font-size:.85rem;text-align:center;margin-top:20px">لا توجد محادثات</p>';return;}sessions.forEach(s=>{const d=document.createElement('div');d.className='chat-item'+(s.id===curId?' active':'');const t=document.createElement('span');t.className='chat-title';t.textContent=s.title;t.onclick=()=>{loadSess(s.id);toggleSide();};const x=document.createElement('button');x.className='del-btn';x.textContent='🗑';x.onclick=e=>{e.stopPropagation();delSess(s.id);};d.append(t,x);l.appendChild(d);});}
+function newChat(){curId=null;clrMode();box.innerHTML='<div class="welcome" id="welcome"><h2>بماذا تفكر اليوم؟</h2><p>تم بدء محادثة جديدة.</p></div>';renderSide();}
+function loadSess(id){const s=sessions.find(x=>x.id===id);if(!s)return;curId=id;box.innerHTML='';if(!s.msgs.length){newChat();return;}s.msgs.forEach(m=>{if(m.img)addImg(m.c);else addMsg(m.r==='user'?'u':'b',m.d||m.c,m.r==='assistant');});renderSide();}
+function delSess(id){sessions=sessions.filter(x=>x.id!==id);save();if(curId===id){if(sessions.length)loadSess(sessions[0].id);else newChat();}}
