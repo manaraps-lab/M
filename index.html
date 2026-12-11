@@ -40,62 +40,35 @@ textarea{flex:1;background:transparent;border:none;color:#fff;font-size:1rem;res
 </style>
 </head>
 <body>
-<div class="ov" id="ov" onclick="tSide()"></div>
+<div class="ov" id="ov"></div>
 <aside class="side" id="side">
-<div style="display:flex;justify-content:space-between;align-items:center"><strong>سجل المحادثات</strong><button type="button" class="btn btn-g" style="padding:4px 8px" onclick="tSide()">✕</button></div>
+<div style="display:flex;justify-content:space-between;align-items:center"><strong>سجل المحادثات</strong><button type="button" class="btn btn-g" id="closeSideBtn" style="padding:4px 8px">✕</button></div>
 <div class="slist" id="hList"></div>
 </aside>
 <header>
 <div class="logo"><span class="dot"></span><span>موقع أبو نبيل الخطيب</span></div>
-<div style="display:flex;gap:8px"><button type="button" class="btn btn-g" onclick="tSide()">سجل المحادثات</button><button type="button" class="btn btn-gr" onclick="nChat()">محادثة جديدة</button></div>
+<div style="display:flex;gap:8px"><button type="button" class="btn btn-g" id="openSideBtn">سجل المحادثات</button><button type="button" class="btn btn-gr" id="newChatBtn">محادثة جديدة</button></div>
 </header>
 <main id="box"><div class="wel" id="wel"><h2>بماذا تفكر اليوم؟</h2><p>أهلاً بك في موقع أبو نبيل الخطيب. اضغط (+) بالأسفل للأدوات والصور والملفات.</p></div></main>
 <footer>
 <div class="wrap">
-<div class="menu" id="menu" onclick="event.stopPropagation()">
-<div class="mit" onclick="document.getElementById('fIn').click()"><span>📎</span><div><b>إرفاق ملف</b><br><small style="color:#aaa">تحليل النصوص والأكواد</small></div></div>
-<div class="mit" onclick="sMode('img','🖼️ إنشاء صورة')"><span>🖼️</span><div><b>إنشاء صورة</b><br><small style="color:#aaa">رسم أي شيء بالذكاء الاصطناعي</small></div></div>
-<div class="mit" onclick="sMode('web','🌐 بحث الويب')"><span>🌐</span><div><b>البحث على الويب</b><br><small style="color:#aaa">معلومات محدثة</small></div></div>
-<div class="mit" onclick="sMode('deep','🔭 بحث تفصيلي')"><span>🔭</span><div><b>البحث التفصيلي</b><br><small style="color:#aaa">تقرير شامل ومنظم</small></div></div>
-<div class="mit" onclick="sMode('think','🧠 تفكير عميق')"><span>🧠</span><div><b>التفكير العميق</b><br><small style="color:#aaa">تحليل منطقي معمق</small></div></div>
+<div class="menu" id="menu">
+<div class="mit" id="toolFile"><span>📎</span><div><b>إرفاق ملف</b><br><small style="color:#aaa">تحليل النصوص والأكواد</small></div></div>
+<div class="mit" id="toolImg"><span>🖼️</span><div><b>إنشاء صورة</b><br><small style="color:#aaa">رسم أي شيء بالذكاء الاصطناعي</small></div></div>
+<div class="mit" id="toolWeb"><span>🌐</span><div><b>البحث على الويب</b><br><small style="color:#aaa">معلومات محدثة</small></div></div>
+<div class="mit" id="toolDeep"><span>🔭</span><div><b>البحث التفصيلي</b><br><small style="color:#aaa">تقرير شامل ومنظم</small></div></div>
+<div class="mit" id="toolThink"><span>🧠</span><div><b>التفكير العميق</b><br><small style="color:#aaa">تحليل منطقي معمق</small></div></div>
 </div>
-<input type="file" id="fIn" style="display:none" accept=".txt,.md,.csv,.json,.html,.css,.js,.py" onchange="onF(event)">
-<div class="bdg" id="bdg"><span id="bTxt"></span><button type="button" style="background:none;border:none;color:#10a37f;cursor:pointer;font-weight:bold" onclick="cMode()">✕</button></div>
+<input type="file" id="fIn" style="display:none" accept=".txt,.md,.csv,.json,.html,.css,.js,.py">
+<div class="bdg" id="bdg"><span id="bTxt"></span><button type="button" id="clrModeBtn" style="background:none;border:none;color:#10a37f;cursor:pointer;font-weight:bold">✕</button></div>
 <div class="box">
-<button type="button" class="ibtn" onclick="tMenu(event)">+</button>
-<textarea id="inp" rows="1" placeholder="اسأل موقع أبو نبيل الخطيب..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();go();}"></textarea>
-<button type="button" class="ibtn" onclick="mic()">🎤</button>
-<button type="button" class="sbtn" id="sBtn" onclick="go()">↑</button>
+<button type="button" class="ibtn" id="plusBtn">+</button>
+<textarea id="inp" rows="1" placeholder="اسأل موقع أبو نبيل الخطيب..."></textarea>
+<button type="button" class="ibtn" id="micBtn">🎤</button>
+<button type="button" class="sbtn" id="sBtn">↑</button>
 </div>
 </div>
 </footer>
-<script>
-let ss=new Array(),cid=null,md='chat',ft='',fn='';
-try{const raw=localStorage.getItem('abunabil_v5');if(raw)ss=JSON.parse(raw);}catch(e){}
-const bx=document.getElementById('box'),ip=document.getElementById('inp'),mn=document.getElementById('menu');
-window.onload=()=>{if(ss.length)ld(ss.at(0).id);rSide();};
-function tMenu(e){e.stopPropagation();mn.classList.toggle('show');}
-document.addEventListener('click',()=>mn.classList.remove('show'));
-function sMode(m,l){md=m;document.getElementById('bTxt').textContent=l;document.getElementById('bdg').classList.add('show');mn.classList.remove('show');ip.focus();}
-function cMode(){md='chat';ft='';fn='';document.getElementById('bdg').classList.remove('show');}
-function onF(e){const f=e.target.files.item(0);if(!f)return;const r=new FileReader();r.onload=ev=>{ft=ev.target.result.slice(0,12000);fn=f.name;sMode('file','📎 '+f.name);};r.readAsText(f);e.target.value='';}
-function mic(){const S=window.SpeechRecognition||window.webkitSpeechRecognition;if(!S){alert('متصفحك لا يدعم الصوت');return;}const r=new S();r.lang='ar-SA';r.onresult=e=>{ip.value+=(ip.value?' ':'')+e.results.item(0).item(0).transcript;};r.start();}
-function tSide(){document.getElementById('side').classList.toggle('open');document.getElementById('ov').classList.toggle('show');rSide();}
-function sv(){try{localStorage.setItem('abunabil_v5',JSON.stringify(ss));}catch(e){}rSide();}
-function rSide(){const l=document.getElementById('hList');l.innerHTML='';if(!ss.length){l.innerHTML='<p style="color:#777;font-size:.85rem;text-align:center">لا توجد محادثات</p>';return;}ss.forEach(s=>{const d=document.createElement('div');d.className='cit'+(s.id===cid?' act':'');const t=document.createElement('span');t.style.cssText='overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:180px';t.textContent=s.t;t.onclick=()=>{ld(s.id);tSide();};const x=document.createElement('button');x.style.cssText='background:none;border:none;color:#888;cursor:pointer';x.textContent='🗑';x.onclick=e=>{e.stopPropagation();dl(s.id);};d.append(t,x);l.appendChild(d);});}
-function nChat(){cid=null;cMode();bx.innerHTML='<div class="wel" id="wel"><h2>بماذا تفكر اليوم؟</h2><p>تم بدء محادثة جديدة. اضغط (+) بالأسفل للأدوات.</p></div>';rSide();}
-function ld(id){const s=ss.find(x=>x.id===id);if(!s)return;cid=id;bx.innerHTML='';if(!s.m||!s.m.length){nChat();return;}s.m.forEach(m=>{if(m.i)addI(m.c);else addM(m.r==='user'?'u':'b',m.d||m.c,m.r==='assistant');});rSide();}
-function dl(id){ss=ss.filter(x=>x.id!==id);sv();if(cid===id){if(ss.length)ld(ss.at(0).id);else nChat();}}
-function addM(r,t,cp){const w=document.getElementById('wel');if(w)w.remove();const rw=document.createElement('div');rw.className='row '+r;const b=document.createElement('div');b.className='bub';const sp=document.createElement('div');sp.textContent=t;b.appendChild(sp);if(r==='b'&&cp){const c=document.createElement('button');c.className='cp';c.textContent='نسخ';c.onclick=()=>{navigator.clipboard.writeText(sp.textContent);c.textContent='تم ✓';setTimeout(()=>c.textContent='نسخ',2000);};b.appendChild(c);}rw.appendChild(b);bx.appendChild(rw);bx.scrollTop=bx.scrollHeight;return{b,sp};}
-function addI(u){const w=document.getElementById('wel');if(w)w.remove();const rw=document.createElement('div');rw.className='row b';const b=document.createElement('div');b.className='bub';const i=document.createElement('img');i.src=u;b.appendChild(i);rw.appendChild(b);bx.appendChild(rw);bx.scrollTop=bx.scrollHeight;}
-async function go(){
-const t=ip.value.trim();if(!t&&!ft)return;
-if(!cid){cid=Date.now().toString();ss.unshift({id:cid,t:(t||fn).slice(0,28),m:new Array()});}
-const s=ss.find(x=>x.id===cid),m=md,f1=ft,f2=fn;ip.value='';cMode();
-let dp=t,pr=t;
-if(m==='file'&&f1){dp='[ملف: '+f2+']\n'+(t||'تحليل الملف');pr='حلل الملف ('+f2+') وأجب: '+(t||'اشرح المحتوى')+'\n\n'+f1;}
-else if(m==='web')pr='ابحث في أحدث المعلومات وأجب بدقة: '+t;
-else if(m==='deep')pr='أعدّ تقريراً تفصيلياً وشاملاً ومنظماً حول: '+t;
-else if(m==='think')pr='فكّر بعمق وخطوة بخطوة قبل الإجابة الدقيقة على: '+t;
- </html>
- 
+<script src="app.js"></script>
+</body>
+</html>
