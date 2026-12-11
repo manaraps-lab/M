@@ -7,98 +7,86 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
 body{background:#212121;color:#ececec;display:flex;flex-direction:column;height:100vh;overflow:hidden}
-header{background:#171717;border-bottom:1px solid #333;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;z-index:20}
+header{background:#171717;border-bottom:1px solid #333;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
 .logo{display:flex;align-items:center;gap:8px;font-weight:bold;font-size:1.05rem}
 .dot{width:10px;height:10px;background:#10a37f;border-radius:50%}
 .btn{border:none;padding:8px 12px;border-radius:8px;cursor:pointer;font-size:.85rem;color:#fff}
 .btn-gray{background:#2f2f2f}.btn-green{background:#10a37f;font-weight:bold}
-.sidebar{position:fixed;top:0;right:-280px;width:270px;height:100%;background:#171717;border-left:1px solid #333;z-index:40;transition:.3s;display:flex;flex-direction:column;padding:16px}
-.sidebar.open{right:0}
-.sidebar-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid #333;margin-bottom:12px}
-.sidebar-list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
-.chat-item{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:8px;background:#212121;cursor:pointer;font-size:.85rem}
-.chat-item.active{background:#2f2f2f}
-.chat-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:185px}
-.del-btn{background:none;border:none;color:#888;cursor:pointer;font-size:1rem}
-.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:30}
-.overlay.show{display:block}
+.side{position:fixed;top:0;right:-280px;width:270px;height:100%;background:#171717;border-left:1px solid #333;z-index:40;transition:.3s;display:flex;flex-direction:column;padding:16px}
+.side.open{right:0}
+.side-list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.c-item{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:8px;background:#212121;cursor:pointer;font-size:.85rem}
+.c-item.act{background:#2f2f2f}
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:30}
+.ov.show{display:block}
 main{flex:1;overflow-y:auto;padding:16px;max-width:800px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:14px}
-.welcome{text-align:center;color:#999;margin:auto;padding:20px}
-.welcome h2{color:#fff;margin-bottom:8px;font-size:1.5rem}
-.msg-row{display:flex;width:100%}
-.msg-user{justify-content:flex-start}.msg-bot{justify-content:flex-end}
-.bubble{padding:12px 16px;border-radius:16px;max-width:85%;line-height:1.6;white-space:pre-wrap;word-wrap:break-word}
-.msg-user .bubble{background:#2f2f2f;color:#fff}
-.msg-bot .bubble{background:#171717;border:1px solid #333;color:#ececec;width:92%}
-.bubble img{max-width:100%;border-radius:12px;margin-top:8px;display:block}
-.copy-btn{display:inline-block;margin-top:8px;background:#2f2f2f;color:#ccc;border:none;padding:4px 10px;border-radius:6px;font-size:.75rem;cursor:pointer}
+.wel{text-align:center;color:#999;margin:auto;padding:20px}
+.wel h2{color:#fff;margin-bottom:8px;font-size:1.4rem}
+.row{display:flex;width:100%}.u{justify-content:flex-start}.b{justify-content:flex-end}
+.bub{padding:12px 16px;border-radius:16px;max-width:85%;line-height:1.6;white-space:pre-wrap;word-wrap:break-word}
+.u .bub{background:#2f2f2f;color:#fff}.b .bub{background:#171717;border:1px solid #333;width:92%}
+.bub img{max-width:100%;border-radius:12px;margin-top:8px;display:block}
+.cp{display:inline-block;margin-top:8px;background:#2f2f2f;color:#ccc;border:none;padding:4px 10px;border-radius:6px;font-size:.75rem;cursor:pointer}
 footer{padding:12px;background:#212121}
-.input-wrap{max-width:800px;margin:0 auto;position:relative}
-.tools-menu{display:none;position:absolute;bottom:64px;right:0;width:300px;max-width:94vw;background:#2f2f2f;border:1px solid #444;border-radius:16px;padding:8px;box-shadow:0 10px 25px rgba(0,0,0,.6);z-index:25}
-.tools-menu.show{display:block}
-.tool-item{display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;cursor:pointer}
-.tool-item:hover{background:#3d3d3d}
-.tool-icon{font-size:1.2rem;width:24px;text-align:center}
-.tool-title{font-size:.9rem;font-weight:bold;color:#fff;display:block}
-.tool-desc{font-size:.75rem;color:#aaa;display:block}
-.badge{display:none;align-items:center;gap:6px;background:#10a37f22;border:1px solid #10a37f;color:#10a37f;padding:4px 10px;border-radius:20px;font-size:.8rem;margin-bottom:8px;width:fit-content}
-.badge.show{display:flex}
-.input-box{display:flex;align-items:center;gap:6px;background:#2f2f2f;border-radius:24px;border:1px solid #444;padding:6px 10px}
-.icon-btn{background:none;border:none;color:#ccc;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
-.icon-btn:hover{background:#424242;color:#fff}
-.mic-on{color:#ff4d4d!important;background:#ff4d4d22!important}
+.wrap{max-width:800px;margin:0 auto;position:relative}
+.menu{display:none;position:absolute;bottom:62px;right:0;width:290px;background:#2f2f2f;border:1px solid #444;border-radius:16px;padding:8px;box-shadow:0 10px 25px rgba(0,0,0,.6);z-index:25}
+.menu.show{display:block}
+.m-it{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;cursor:pointer}
+.m-it:hover{background:#3d3d3d}
+.bdg{display:none;align-items:center;gap:6px;background:#10a37f22;border:1px solid #10a37f;color:#10a37f;padding:4px 10px;border-radius:20px;font-size:.8rem;margin-bottom:8px;width:fit-content}
+.bdg.show{display:flex}
+.box{display:flex;align-items:center;gap:6px;background:#2f2f2f;border-radius:24px;border:1px solid #444;padding:6px 10px}
+.ibtn{background:none;border:none;color:#ccc;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1.25rem}
+.ibtn:hover{background:#424242;color:#fff}
 textarea{flex:1;background:transparent;border:none;color:#fff;font-size:1rem;resize:none;outline:none;max-height:120px;padding:6px}
-.send-btn{background:#fff;color:#000;border:none;width:36px;height:36px;border-radius:50%;cursor:pointer;font-weight:bold;font-size:1.1rem}
+.sbtn{background:#fff;color:#000;border:none;width:36px;height:36px;border-radius:50%;cursor:pointer;font-weight:bold;font-size:1.1rem}
 </style>
 </head>
 <body>
-<div class="overlay" id="overlay" onclick="toggleSide()"></div>
-<aside class="sidebar" id="sidebar">
-<div class="sidebar-head"><strong>سجل المحادثات</strong><button type="button" class="btn btn-gray" style="padding:4px 8px" onclick="toggleSide()">✕</button></div>
-<div class="sidebar-list" id="histList"></div>
+<div class="ov" id="ov" onclick="tSide()"></div>
+<aside class="side" id="side">
+<div style="display:flex;justify-content:space-between;align-items:center"><strong>سجل المحادثات</strong><button type="button" class="btn btn-gray" style="padding:4px 8px" onclick="tSide()">✕</button></div>
+<div class="side-list" id="hList"></div>
 </aside>
 <header>
 <div class="logo"><span class="dot"></span><span>موقع أبو نبيل الخطيب</span></div>
-<div style="display:flex;gap:8px">
-<button type="button" class="btn btn-gray" onclick="toggleSide()">سجل المحادثات</button>
-<button type="button" class="btn btn-green" onclick="newChat()">محادثة جديدة</button>
-</div>
+<div style="display:flex;gap:8px"><button type="button" class="btn btn-gray" onclick="tSide()">سجل المحادثات</button><button type="button" class="btn btn-green" onclick="nChat()">محادثة جديدة</button></div>
 </header>
-<main id="chatBox">
-<div class="welcome" id="welcome"><h2>بماذا تفكر اليوم؟</h2><p>أهلاً بك في موقع أبو نبيل الخطيب. اضغط على (+) بالأسفل للأدوات والصور والملفات.</p></div>
-</main>
+<main id="box"><div class="wel" id="wel"><h2>بماذا تفكر اليوم؟</h2><p>أهلاً بك في موقع أبو نبيل الخطيب. اضغط (+) بالأسفل للأدوات والصور والملفات.</p></div></main>
 <footer>
-<div class="input-wrap">
-<div class="tools-menu" id="toolsMenu">
-<div class="tool-item" onclick="document.getElementById('fInp').click()"><span class="tool-icon">📎</span><div><span class="tool-title">إرفاق ملف نصي</span><span class="tool-desc">رفع ملفات النصوص والأكواد لتحليلها</span></div></div>
-<div class="tool-item" onclick="setMode('image','🖼️ إنشاء صورة')"><span class="tool-icon">🖼️</span><div><span class="tool-title">إنشاء صورة</span><span class="tool-desc">تصوّر ورسم أي شيء بالذكاء الاصطناعي</span></div></div>
-<div class="tool-item" onclick="setMode('web','🌐 البحث على الويب')"><span class="tool-icon">🌐</span><div><span class="tool-title">البحث على الويب</span><span class="tool-desc">ابحث عن أخبار ومعلومات محدثة</span></div></div>
-<div class="tool-item" onclick="setMode('deep','🔭 البحث التفصيلي')"><span class="tool-icon">🔭</span><div><span class="tool-title">البحث التفصيلي</span><span class="tool-desc">الحصول على تقرير شامل ومفصل</span></div></div>
-<div class="tool-item" onclick="setMode('think','🧠 التفكير العميق')"><span class="tool-icon">🧠</span><div><span class="tool-title">التفكير العميق</span><span class="tool-desc">تحليل منطقي لإجابات دقيقة</span></div></div>
+<div class="wrap">
+<div class="menu" id="menu">
+<div class="m-it" onclick="document.getElementById('fIn').click()"><span>📎</span><div><b>إرفاق ملف</b><br><small style="color:#aaa">تحليل النصوص والأكواد</small></div></div>
+<div class="m-it" onclick="sMode('img','🖼️ إنشاء صورة')"><span>🖼️</span><div><b>إنشاء صورة</b><br><small style="color:#aaa">رسم أي شيء بالذكاء الاصطناعي</small></div></div>
+<div class="m-it" onclick="sMode('web','🌐 بحث الويب')"><span>🌐</span><div><b>البحث على الويب</b><br><small style="color:#aaa">معلومات وأخبار محدثة</small></div></div>
+<div class="m-it" onclick="sMode('deep','🔭 بحث تفصيلي')"><span>🔭</span><div><b>البحث التفصيلي</b><br><small style="color:#aaa">تقرير شامل ومنظم</small></div></div>
+<div class="m-it" onclick="sMode('think','🧠 تفكير عميق')"><span>🧠</span><div><b>التفكير العميق</b><br><small style="color:#aaa">تحليل منطقي معمق</small></div></div>
 </div>
-<input type="file" id="fInp" style="display:none" accept=".txt,.md,.csv,.json,.html,.css,.js,.py" onchange="onFile(event)">
-<div class="badge" id="badge"><span id="badgeTxt"></span><button type="button" style="background:none;border:none;color:#10a37f;cursor:pointer;font-weight:bold" onclick="clrMode()">✕</button></div>
-<div class="input-box">
-<button type="button" class="icon-btn" onclick="toggleTools()">+</button>
-<textarea id="uInp" rows="1" placeholder="اسأل موقع أبو نبيل الخطيب..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();send();}"></textarea>
-<button type="button" class="icon-btn" id="micBtn" onclick="voice()">🎤</button>
-<button type="button" class="send-btn" onclick="send()">↑</button>
+<input type="file" id="fIn" style="display:none" accept=".txt,.md,.csv,.json,.html,.css,.js,.py" onchange="onF(event)">
+<div class="bdg" id="bdg"><span id="bTxt"></span><button type="button" style="background:none;border:none;color:#10a37f;cursor:pointer;font-weight:bold" onclick="cMode()">✕</button></div>
+<div class="box">
+<button type="button" class="ibtn" onclick="tMenu()">+</button>
+<textarea id="inp" rows="1" placeholder="اسأل موقع أبو نبيل الخطيب..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();go();}"></textarea>
+<button type="button" class="ibtn" id="mic" onclick="mic()">🎤</button>
+<button type="button" class="sbtn" onclick="go()">↑</button>
 </div>
 </div>
 </footer>
 <script>
-let sessions=JSON.parse(localStorage.getItem('abu_nabil_v2')||'[]'),curId=null,mode='chat',fTxt='',fName='';
-const box=document.getElementById('chatBox'),inp=document.getElementById('uInp');
-window.onload=()=>{if(sessions.length)loadSess(sessions[0].id);renderSide();};
-function toggleTools(){document.getElementById('toolsMenu').classList.toggle('show');}
-document.addEventListener('click',e=>{if(!e.target.closest('.icon-btn')&&!e.target.closest('.tools-menu'))document.getElementById('toolsMenu').classList.remove('show');});
-function setMode(m,lbl){mode=m;document.getElementById('badgeTxt').textContent=lbl;document.getElementById('badge').classList.add('show');document.getElementById('toolsMenu').classList.remove('show');inp.focus();}
-function clrMode(){mode='chat';fTxt='';fName='';document.getElementById('badge').classList.remove('show');}
-function onFile(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{fTxt=ev.target.result.slice(0,12000);fName=f.name;setMode('file','📎 ملف: '+f.name);};r.readAsText(f);e.target.value='';}
-function voice(){const S=window.SpeechRecognition||window.webkitSpeechRecognition;if(!S){alert('المتصفح لا يدعم الصوت');return;}const r=new S();r.lang='ar-SA';const b=document.getElementById('micBtn');b.classList.add('mic-on');r.onresult=e=>{inp.value+=(inp.value?' ':'')+e.results[0][0].transcript;};r.onend=()=>b.classList.remove('mic-on');r.onerror=()=>b.classList.remove('mic-on');r.start();}
-function toggleSide(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('overlay').classList.toggle('show');renderSide();}
-function save(){localStorage.setItem('abu_nabil_v2',JSON.stringify(sessions));renderSide();}
-function renderSide(){const l=document.getElementById('histList');l.innerHTML='';if(!sessions.length){l.innerHTML='<p style="color:#777;font-size:.85rem;text-align:center;margin-top:20px">لا توجد محادثات</p>';return;}sessions.forEach(s=>{const d=document.createElement('div');d.className='chat-item'+(s.id===curId?' active':'');const t=document.createElement('span');t.className='chat-title';t.textContent=s.title;t.onclick=()=>{loadSess(s.id);toggleSide();};const x=document.createElement('button');x.className='del-btn';x.textContent='🗑';x.onclick=e=>{e.stopPropagation();delSess(s.id);};d.append(t,x);l.appendChild(d);});}
-function newChat(){curId=null;clrMode();box.innerHTML='<div class="welcome" id="welcome"><h2>بماذا تفكر اليوم؟</h2><p>تم بدء محادثة جديدة.</p></div>';renderSide();}
-function loadSess(id){const s=sessions.find(x=>x.id===id);if(!s)return;curId=id;box.innerHTML='';if(!s.msgs.length){newChat();return;}s.msgs.forEach(m=>{if(m.img)addImg(m.c);else addMsg(m.r==='user'?'u':'b',m.d||m.c,m.r==='assistant');});renderSide();}
-function delSess(id){sessions=sessions.filter(x=>x.id!==id);save();if(curId===id){if(sessions.length)loadSess(sessions[0].id);else newChat();}}
+let ss=JSON.parse(localStorage.getItem('abunabil_v3')||'[]'),cid=null,md='chat',ft='',fn='';
+const bx=document.getElementById('box'),ip=document.getElementById('inp');
+window.onload=()=>{if(ss.length)ld(ss[0].id);rSide();};
+function tMenu(){document.getElementById('menu').classList.toggle('show');}
+document.addEventListener('click',e=>{if(!e.target.closest('.ibtn')&&!e.target.closest('.menu'))document.getElementById('menu').classList.remove('show');});
+function sMode(m,l){md=m;document.getElementById('bTxt').textContent=l;document.getElementById('bdg').classList.add('show');document.getElementById('menu').classList.remove('show');ip.focus();}
+function cMode(){md='chat';ft='';fn='';document.getElementById('bdg').classList.remove('show');}
+function onF(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{ft=ev.target.result.slice(0,12000);fn=f.name;sMode('file','📎 '+f.name);};r.readAsText(f);e.target.value='';}
+function mic(){const S=window.SpeechRecognition||window.webkitSpeechRecognition;if(!S){alert('الصوت غير مدعوم بمتصفحك');return;}const r=new S();r.lang='ar-SA';r.onresult=e=>{ip.value+=(ip.value?' ':'')+e.results[0][0].transcript;};r.start();}
+function tSide(){document.getElementById('side').classList.toggle('open');document.getElementById('ov').classList.toggle('show');rSide();}
+function sv(){localStorage.setItem('abunabil_v3',JSON.stringify(ss));rSide();}
+function rSide(){const l=document.getElementById('hList');l.innerHTML='';if(!ss.length){l.innerHTML='<p style="color:#777;font-size:.85rem;text-align:center">لا توجد محادثات</p>';return;}ss.forEach(s=>{const d=document.createElement('div');d.className='c-item'+(s.id===cid?' act':'');const t=document.createElement('span');t.style.cssText='overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:180px';t.textContent=s.t;t.onclick=()=>{ld(s.id);tSide();};const x=document.createElement('button');x.style.cssText='background:none;border:none;color:#888;cursor:pointer';x.textContent='🗑';x.onclick=e=>{e.stopPropagation();dl(s.id);};d.append(t,x);l.appendChild(d);});}
+function nChat(){cid=null;cMode();bx.innerHTML='<div class="wel" id="wel"><h2>بماذا تفكر اليوم؟</h2><p>تم بدء محادثة جديدة.</p></div>';rSide();}
+function ld(id){const s=ss.find(x=>x.id===id);if(!s)return;cid=id;bx.innerHTML='';if(!s.m.length){nChat();return;}s.m.forEach(m=>{if(m.i)addI(m.c);else addM(m.r==='user'?'u':'b',m.d||m.c,m.r==='assistant');});rSide();}
+function dl(id){ss=ss.filter(x=>x.id!==id);sv();if(cid===id){if(ss.length)ld(ss[0].id);else nChat();}}
+function addM(r,t,cp=true){const w=document.getElementById('wel');if(w)w.remove();const rw=document.createElement('div');rw.className='row '+r;const b=document.createElement('div');b.className='bub';const sp=document.createElement('div');sp.textContent=t;b.appendChild(sp);if(r==='b'&&cp){const c=document.createElement('button');c.className='cp';c.textContent='نسخ';c.onclick=()=>{navigator.clipboard.writeText(sp.textContent);c.textContent='تم ✓';setTimeout(()=>c.textContent='نسخ',2000);};b.appendChild(c);}rw.appendChild(b);bx.appendChild(rw);bx.scrollTop=bx.scrollHeight;return{b,sp};}
+function addI(u){const w=document.getElementById('wel');if(w)w.remove();const rw=document.createElement('div');rw.className='row b';const b=document.createElement('div');b.className='bub';const i=document.createElement('img');i.src=u;b.appendChild(i);rw.appendChild(b);bx.appendChild(rw);bx.scrollTop=bx.scrollHeight;}
