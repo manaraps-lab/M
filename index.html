@@ -5,70 +5,208 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>موقع أبو نبيل الخطيب</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
-body{background:#212121;color:#ececec;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
-header{background:#171717;border-bottom:1px solid #333;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
-.logo{display:flex;align-items:center;gap:8px;font-weight:bold;font-size:1.05rem;color:#fff}
-.dot{width:10px;height:10px;background:#10a37f;border-radius:50%}
-.btn{border:none;padding:8px 12px;border-radius:8px;cursor:pointer;font-size:.85rem;color:#fff}
-.btn-g{background:#2f2f2f}.btn-gr{background:#10a37f;font-weight:bold}
-.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:30}.ov.show{display:block}
-.side{position:fixed;top:0;right:-280px;width:270px;height:100%;background:#171717;border-left:1px solid #333;z-index:40;transition:.25s;display:flex;flex-direction:column;padding:16px}
-.side.open{right:0}
-.slist{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin-top:12px}
-.cit{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:8px;background:#212121;cursor:pointer;font-size:.85rem}
-.cit.act{background:#2f2f2f;border:1px solid #444}
-main{flex:1;overflow-y:auto;padding:16px;max-width:800px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:14px}
-.wel{text-align:center;color:#999;margin:auto;padding:20px}.wel h2{color:#fff;margin-bottom:8px}
-.row{display:flex;width:100%}.u{justify-content:flex-start}.b{justify-content:flex-end}
-.bub{padding:12px 16px;border-radius:16px;max-width:86%;line-height:1.6;white-space:pre-wrap;word-wrap:break-word}
-.u .bub{background:#2f2f2f;color:#fff}.b .bub{background:#171717;border:1px solid #333;width:92%}
-.bub img{max-width:100%;border-radius:12px;margin-top:8px;display:block}
-.cp{display:inline-block;margin-top:8px;background:#2f2f2f;color:#ccc;border:none;padding:4px 10px;border-radius:6px;font-size:.75rem;cursor:pointer}
-footer{padding:12px;background:#212121;border-top:1px solid #2a2a2a}
-.wrap{max-width:800px;margin:0 auto;position:relative}
-.menu{display:none;position:absolute;bottom:64px;right:0;width:290px;background:#2f2f2f;border:1px solid #444;border-radius:16px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.7);z-index:25}
-.menu.show{display:block}
-.mit{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;cursor:pointer}.mit:hover{background:#3d3d3d}
-.bdg{display:none;align-items:center;gap:8px;background:rgba(16,163,127,.15);border:1px solid #10a37f;color:#10a37f;padding:4px 12px;border-radius:20px;font-size:.82rem;margin-bottom:8px;width:fit-content}
-.bdg.show{display:flex}
-.box{display:flex;align-items:center;gap:6px;background:#2f2f2f;border-radius:24px;border:1px solid #444;padding:6px 10px}
-.ibtn{background:none;border:none;color:#ccc;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1.3rem}
-.ibtn:hover{background:#424242;color:#fff}
-textarea{flex:1;background:transparent;border:none;color:#fff;font-size:1rem;resize:none;outline:none;max-height:120px;padding:6px}
-.sbtn{background:#fff;color:#000;border:none;width:36px;height:36px;border-radius:50%;cursor:pointer;font-weight:bold;font-size:1.1rem}
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+  body { background-color: #212121; color: #ececec; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+  header { background-color: #171717; border-bottom: 1px solid #333; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
+  .logo { display: flex; align-items: center; gap: 8px; font-weight: bold; font-size: 1.05rem; color: #fff; }
+  .dot { width: 10px; height: 10px; background-color: #10a37f; border-radius: 50%; }
+  .btn { border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; color: #fff; }
+  .btn-g { background-color: #2f2f2f; }
+  .btn-gr { background-color: #10a37f; font-weight: bold; }
+  .ov { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); z-index: 30; }
+  .ov.show { display: block; }
+  .side { position: fixed; top: 0; right: -280px; width: 270px; height: 100%; background: #171717; border-left: 1px solid #333; z-index: 40; transition: 0.25s; display: flex; flex-direction: column; padding: 16px; }
+  .side.open { right: 0; }
+  .slist { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+  .cit { display: flex; justify-content: space-between; align-items: center; padding: 10px; border-radius: 8px; background: #212121; cursor: pointer; font-size: 0.85rem; }
+  .cit.act { background: #2f2f2f; border: 1px solid #444; }
+  main { flex: 1; overflow-y: auto; padding: 16px; max-width: 800px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+  .wel { text-align: center; color: #999; margin: auto; padding: 20px; }
+  .wel h2 { color: #fff; margin-bottom: 8px; }
+  .row { display: flex; width: 100%; }
+  .u { justify-content: flex-start; }
+  .b { justify-content: flex-end; }
+  .bub { padding: 12px 16px; border-radius: 16px; max-width: 86%; line-height: 1.6; white-space: pre-wrap; word-wrap: break-word; }
+  .u .bub { background: #2f2f2f; color: #fff; }
+  .b .bub { background: #171717; border: 1px solid #333; width: 92%; }
+  .bub img { max-width: 100%; border-radius: 12px; margin-top: 8px; display: block; }
+  .cp { display: inline-block; margin-top: 8px; background: #2f2f2f; color: #ccc; border: none; padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; cursor: pointer; }
+  footer { padding: 12px; background: #212121; border-top: 1px solid #2a2a2a; }
+  .wrap { max-width: 800px; margin: 0 auto; position: relative; }
+  .menu { display: none; position: absolute; bottom: 64px; right: 0; width: 290px; background: #2f2f2f; border: 1px solid #444; border-radius: 16px; padding: 8px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7); z-index: 25; }
+  .menu.show { display: block; }
+  .mit { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 10px; cursor: pointer; }
+  .mit:hover { background: #3d3d3d; }
+  .bdg { display: none; align-items: center; gap: 8px; background: rgba(16, 163, 127, 0.15); border: 1px solid #10a37f; color: #10a37f; padding: 4px 12px; border-radius: 20px; font-size: 0.82rem; margin-bottom: 8px; width: fit-content; }
+  .bdg.show { display: flex; }
+  .box { display: flex; align-items: center; gap: 6px; background: #2f2f2f; border-radius: 24px; border: 1px solid #444; padding: 6px 10px; }
+  .ibtn { background: none; border: none; color: #ccc; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 1.3rem; }
+  .ibtn:hover { background: #424242; color: #fff; }
+  textarea { flex: 1; background: transparent; border: none; color: #fff; font-size: 1rem; resize: none; outline: none; max-height: 120px; padding: 6px; }
+  .sbtn { background: #fff; color: #000; border: none; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-weight: bold; font-size: 1.1rem; }
 </style>
 </head>
 <body>
-<div class="ov" id="ov"></div>
+
+<div class="ov" id="ov" onclick="toggleSide()"></div>
 <aside class="side" id="side">
-<div style="display:flex;justify-content:space-between;align-items:center"><strong>سجل المحادثات</strong><button type="button" class="btn btn-g" id="closeSideBtn" style="padding:4px 8px">✕</button></div>
-<div class="slist" id="hList"></div>
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <strong>سجل المحادثات</strong>
+    <button type="button" class="btn btn-g" style="padding:4px 8px" onclick="toggleSide()">✕</button>
+  </div>
+  <div class="slist" id="hList"></div>
 </aside>
+
 <header>
-<div class="logo"><span class="dot"></span><span>موقع أبو نبيل الخطيب</span></div>
-<div style="display:flex;gap:8px"><button type="button" class="btn btn-g" id="openSideBtn">سجل المحادثات</button><button type="button" class="btn btn-gr" id="newChatBtn">محادثة جديدة</button></div>
+  <div class="logo"><span class="dot"></span><span>موقع أبو نبيل الخطيب</span></div>
+  <div style="display:flex;gap:8px">
+    <button type="button" class="btn btn-g" onclick="toggleSide()">سجل المحادثات</button>
+    <button type="button" class="btn btn-gr" onclick="newChat()">محادثة جديدة</button>
+  </div>
 </header>
-<main id="box"><div class="wel" id="wel"><h2>بماذا تفكر اليوم؟</h2><p>أهلاً بك في موقع أبو نبيل الخطيب. اضغط (+) بالأسفل للأدوات والصور والملفات.</p></div></main>
+
+<main id="box">
+  <div class="wel" id="wel">
+    <h2>بماذا تفكر اليوم؟</h2>
+    <p>أهلاً بك في موقع أبو نبيل الخطيب. اضغط (+) بالأسفل للأدوات والصور والملفات.</p>
+  </div>
+</main>
+
 <footer>
-<div class="wrap">
-<div class="menu" id="menu">
-<div class="mit" id="toolFile"><span>📎</span><div><b>إرفاق ملف</b><br><small style="color:#aaa">تحليل النصوص والأكواد</small></div></div>
-<div class="mit" id="toolImg"><span>🖼️</span><div><b>إنشاء صورة</b><br><small style="color:#aaa">رسم أي شيء بالذكاء الاصطناعي</small></div></div>
-<div class="mit" id="toolWeb"><span>🌐</span><div><b>البحث على الويب</b><br><small style="color:#aaa">معلومات محدثة</small></div></div>
-<div class="mit" id="toolDeep"><span>🔭</span><div><b>البحث التفصيلي</b><br><small style="color:#aaa">تقرير شامل ومنظم</small></div></div>
-<div class="mit" id="toolThink"><span>🧠</span><div><b>التفكير العميق</b><br><small style="color:#aaa">تحليل منطقي معمق</small></div></div>
-</div>
-<input type="file" id="fIn" style="display:none" accept=".txt,.md,.csv,.json,.html,.css,.js,.py">
-<div class="bdg" id="bdg"><span id="bTxt"></span><button type="button" id="clrModeBtn" style="background:none;border:none;color:#10a37f;cursor:pointer;font-weight:bold">✕</button></div>
-<div class="box">
-<button type="button" class="ibtn" id="plusBtn">+</button>
-<textarea id="inp" rows="1" placeholder="اسأل موقع أبو نبيل الخطيب..."></textarea>
-<button type="button" class="ibtn" id="micBtn">🎤</button>
-<button type="button" class="sbtn" id="sBtn">↑</button>
-</div>
-</div>
+  <div class="wrap">
+    <div class="menu" id="menu">
+      <div class="mit" onclick="openFile()"><span>📎</span><div><b>إرفاق ملف</b><br><small style="color:#aaa">تحليل النصوص والأكواد</small></div></div>
+      <div class="mit" onclick="setMode('image','🖼️ إنشاء صورة')"><span>🖼️</span><div><b>إنشاء صورة</b><br><small style="color:#aaa">رسم أي شيء بالذكاء الاصطناعي</small></div></div>
+      <div class="mit" onclick="setMode('web','🌐 بحث الويب')"><span>🌐</span><div><b>البحث على الويب</b><br><small style="color:#aaa">معلومات محدثة</small></div></div>
+      <div class="mit" onclick="setMode('deep','🔭 بحث تفصيلي')"><span>🔭</span><div><b>البحث التفصيلي</b><br><small style="color:#aaa">تقرير شامل ومنظم</small></div></div>
+      <div class="mit" onclick="setMode('think','🧠 تفكير عميق')"><span>🧠</span><div><b>التفكير العميق</b><br><small style="color:#aaa">تحليل منطقي معمق</small></div></div>
+    </div>
+
+    <input type="file" id="fIn" style="display:none" accept=".txt,.md,.csv,.json,.html,.css,.js,.py" onchange="readFile(this)">
+
+    <div class="bdg" id="bdg">
+      <span id="bTxt"></span>
+      <button type="button" style="background:none;border:none;color:#10a37f;cursor:pointer;font-weight:bold" onclick="clrMode()">✕</button>
+    </div>
+
+    <div class="box">
+      <button type="button" class="ibtn" onclick="toggleMenu(event)">+</button>
+      <textarea id="inp" rows="1" placeholder="اسأل موقع أبو نبيل الخطيب..." onkeydown="checkEnter(event)"></textarea>
+      <button type="button" class="ibtn" onclick="startMic()">🎤</button>
+      <button type="button" class="sbtn" onclick="sendMsg()">↑</button>
+    </div>
+  </div>
 </footer>
-<script src="app.js"></script>
-</body>
-</html>
+
+<script>
+  var sessions = [];
+  var currentId = null;
+  var mode = 'chat';
+  var fileText = '';
+  var fileName = '';
+
+  try {
+    var saved = localStorage.getItem('abunabil_final');
+    if (saved) { sessions = JSON.parse(saved); }
+  } catch (e) { sessions = []; }
+
+  var box = document.getElementById('box');
+  var inp = document.getElementById('inp');
+  var menu = document.getElementById('menu');
+
+  function saveAll() {
+    try { localStorage.setItem('abunabil_final', JSON.stringify(sessions)); } catch (e) {}
+    renderSide();
+  }
+
+  function toggleMenu(e) {
+    if (e) { e.stopPropagation(); }
+    menu.classList.toggle('show');
+  }
+
+  document.onclick = function(e) {
+    if (!menu.contains(e.target)) {
+      menu.classList.remove('show');
+    }
+  };
+
+  function openFile() {
+    menu.classList.remove('show');
+    document.getElementById('fIn').click();
+  }
+
+  function readFile(input) {
+    if (!input.files || !input.files.length) return;
+    var f = input.files.item(0);
+    var reader = new FileReader();
+    reader.onload = function(ev) {
+      fileText = ev.target.result.substring(0, 12000);
+      fileName = f.name;
+      setMode('file', '📎 ' + f.name);
+    };
+    reader.readAsText(f);
+    input.value = '';
+  }
+
+  function setMode(m, label) {
+    mode = m;
+    document.getElementById('bTxt').textContent = label;
+    document.getElementById('bdg').classList.add('show');
+    menu.classList.remove('show');
+    inp.focus();
+  }
+
+  function clrMode() {
+    mode = 'chat';
+    fileText = '';
+    fileName = '';
+    document.getElementById('bdg').classList.remove('show');
+  }
+
+  function startMic() {
+    var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) { alert('متصفحك لا يدعم الإدخال الصوتي'); return; }
+    var rec = new SpeechRec();
+    rec.lang = 'ar-SA';
+    rec.onresult = function(e) {
+      var res = e.results.item(0).item(0).transcript;
+      inp.value += (inp.value ? ' ' : '') + res;
+    };
+    rec.start();
+  }
+
+  function toggleSide() {
+    document.getElementById('side').classList.toggle('open');
+    document.getElementById('ov').classList.toggle('show');
+    renderSide();
+  }
+
+  function renderSide() {
+    var list = document.getElementById('hList');
+    list.innerHTML = '';
+    if (sessions.length === 0) {
+      list.innerHTML = '<p style="color:#777;font-size:.85rem;text-align:center">لا توجد محادثات</p>';
+      return;
+    }
+    for (var i = 0; i < sessions.length; i++) {
+      (function(s) {
+        var div = document.createElement('div');
+        div.className = 'cit' + (s.id === currentId ? ' act' : '');
+        var span = document.createElement('span');
+        span.style.cssText = 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:180px';
+        span.textContent = s.title;
+        span.onclick = function() { loadSess(s.id); toggleSide(); };
+        var del = document.createElement('button');
+        del.style.cssText = 'background:none;border:none;color:#888;cursor:pointer';
+        del.textContent = '🗑';
+        del.onclick = function(e) { e.stopPropagation(); delSess(s.id); };
+        div.appendChild(span);
+        div.appendChild(del);
+        list.appendChild(div);
+      })(sessions.slice(i, i + 1).pop());
+    }
+  }
+
+  function newChat() {
+    currentId = null;
+    clrMode();
